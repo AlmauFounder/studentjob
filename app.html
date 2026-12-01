@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>StudentJob Almaty</title>
+<title>UniShift Almaty</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,9 +16,9 @@ const CONFIG = {
   // Ссылка на веб-приложение Google Apps Script (заканчивается на /exec)
   API_URL: "https://script.google.com/macros/s/AKfycbxAVOPftIB0_gFSg8OM-t8dr9PVyEbWPZAF0_H2eAoZ9mFti-IZZb-N9SNqvCJwSzw/exec",
   // Ссылка на мини-аппку в Telegram (из @BotFather), для тех, кто открыл в браузере
-  BOT_LINK: "https://t.me/StudyJobAlmaty_bot",
+  BOT_LINK: "https://t.me/UniShiftAlmaty_bot",
   // Telegram-аккаунт команды для вопросов (без @)
-  SUPPORT_TG: "studentjob_support",
+  SUPPORT_TG: "raimovkenesary",
   // Тариф «Стандарт»: цена в ₸ и гарантия (минимум кандидатов за 7 дней)
   PRICE: 2000,
   GUARANTEE: 5,
@@ -230,7 +230,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
 </div></section>
 <section class="screen" id="notg"><div class="pad center-screen">
   <span class="logo ic f">send</span><h1>Откройте в <em class="s">Telegram</em></h1>
-  <p class="lead">StudentJob работает внутри Telegram: так мы знаем, кто откликается и кому отправлять уведомления.</p>
+  <p class="lead">UniShift работает внутри Telegram: так мы знаем, кто откликается и кому отправлять уведомления.</p>
   <a class="btn" id="openTgBtn" href="#">Открыть в Telegram <span class="ic">arrow_forward</span></a>
 </div></section>
 <section class="screen" id="fail"><div class="pad center-screen">
@@ -242,7 +242,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
 <!-- ============ ВЫБОР РОЛИ ============ -->
 <section class="screen" id="role">
   <div class="pad">
-    <div class="brand"><span class="logo ic f">school</span><div><b>StudentJob</b><small>Подработка для студентов Алматы</small></div></div>
+    <div class="brand"><span class="logo ic f">school</span><div><b>UniShift</b><small>Подработка для студентов Алматы</small></div></div>
     <div class="unis"><span class="ic" style="font-size:16px">location_on</span>AlmaU · КБТУ · КИМЭП · КазНУ</div>
     <h1>Кто <em class="s">вы?</em></h1>
     <p class="lead">Выберите, чтобы продолжить</p>
@@ -261,7 +261,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
       <span><b>Панель команды</b><span class="t">Проверка вакансий, оплаты, сводка</span></span>
       <span class="ic chev">chevron_right</span>
     </button>
-    <div class="note"><span class="ic">info</span><span>Каждую вакансию команда StudentJob проверяет вручную. Для студентов сервис бесплатный.</span></div>
+    <div class="note"><span class="ic">info</span><span>Каждую вакансию команда UniShift проверяет вручную. Для студентов сервис бесплатный.</span></div>
   </div>
 </section>
 
@@ -697,7 +697,7 @@ function levelBadge(r){ if(!r) return ""; const c=r.level==="Проверенн�
 function repLines(r){
   if(!r) return "";
   const x=[["пришёл на собеседования",r.attended],["не пришёл",r.noShow],["нанят",r.hired],["хороших смен",r.goodShifts],["опозданий",r.late],["ошибок в работе",r.badWork]].filter(z=>z[1]);
-  return x.length?x.map(z=>z[0]+": "+z[1]).join(" · "):"Пока без истории на StudentJob";
+  return x.length?x.map(z=>z[0]+": "+z[1]).join(" · "):"Пока без истории на UniShift";
 }
 function givenActive(list,k){ return (list||[]).filter(g=>g.event===k&&g.status!=="отклонено"); }
 function today(){ const d=new Date(Date.now()+5*3600000); return d.toISOString().slice(0,10); }
@@ -715,7 +715,7 @@ async function api(action, data){
 function errMsg(e){
   const m=String(e&&e.message||e);
   if(m==="AUTH"||m==="AUTH_OLD") return "Сессия устарела. Закрой и снова открой приложение";
-  if(m==="NO_TG") return "Открой StudentJob через Telegram";
+  if(m==="NO_TG") return "Открой UniShift через Telegram";
   if(m==="FORBIDDEN") return "Нет доступа";
   if(m==="VACANCY_CLOSED") return "Вакансия уже закрыта";
   if(m.indexOf("BLOCKED:")===0) return "Отклики на паузе до "+fmtDate(m.slice(8))+": три неявки без предупреждения";
@@ -865,7 +865,7 @@ function openVacancy(id){
   const v=vacancies.find(x=>String(x.id)===String(id)); if(!v) return;
   current=v; const f=fit(v,profile.windows), vd=parseDays(v.days);
   $("vacBody").innerHTML=`
-    <div class="badges">${fitBadge(f)}${officialBadge(v)}<span class="badge b"><span class="ic">fact_check</span>Проверено StudentJob</span>${yes(v.noExp)?'<span class="badge">Без опыта</span>':""}</div>
+    <div class="badges">${fitBadge(f)}${officialBadge(v)}<span class="badge b"><span class="ic">fact_check</span>Проверено UniShift</span>${yes(v.noExp)?'<span class="badge">Без опыта</span>':""}</div>
     <h1>${esc(v.position)}</h1><p class="lead" style="margin-bottom:12px">${esc(v.company)}${v.type?" · "+esc(v.type):""}</p>
     <div class="card">
       <div class="kv"><span class="ic">payments</span><div><b>${money(v.pay)} / час</b><small>Выплата: ${esc(v.payout||"уточняется")}</small></div></div>
@@ -1148,7 +1148,7 @@ function renderRate(){
   $("rateCommentLabel").innerHTML=ev&&ev.comment?"Комментарий <em>(обязательно)</em>":"Комментарий <em>(необязательно)</em>";
   $("rateNote").innerHTML=isStud
     ? '<span class="ic">info</span><span>Отметка сразу меняет надёжность студента, и он получит уведомление. Если студент не согласен, он напишет команде, и мы разберёмся.</span>'
-    : '<span class="ic">shield</span><span>Серьёзные жалобы (невыплата, неполная оплата, плохое обращение, обман с оформлением) сначала проверяет команда StudentJob: мы свяжемся с обеими сторонами. Подтверждённая невыплата снимает вакансии работодателя.</span>';
+    : '<span class="ic">shield</span><span>Серьёзные жалобы (невыплата, неполная оплата, плохое обращение, обман с оформлением) сначала проверяет команда UniShift: мы свяжемся с обеими сторонами. Подтверждённая невыплата снимает вакансии работодателя.</span>';
   $("rateBtn").disabled=!ev;
 }
 async function sendRate(){
@@ -1176,7 +1176,7 @@ async function boostApp(id){
   });
 }
 function shareRef(){
-  const url="https://t.me/share/url?url="+encodeURIComponent(refLink())+"&text="+encodeURIComponent("Ищу подработку под расписание пар через StudentJob — заходи:");
+  const url="https://t.me/share/url?url="+encodeURIComponent(refLink())+"&text="+encodeURIComponent("Ищу подработку под расписание пар через UniShift — заходи:");
   openLink(url);
 }
 async function copyRef(){ try{ await navigator.clipboard.writeText(refLink()); toast("Ссылка скопирована"); }catch(e){ toast(refLink()); } }
