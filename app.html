@@ -715,6 +715,8 @@ async function api(action, data){
 function errMsg(e){
   const m=String(e&&e.message||e);
   if(m==="AUTH"||m==="AUTH_OLD") return "Сессия устарела. Закрой и снова открой приложение";
+  if(m==="SERVER") return "Что-то пошло не так. Попробуй ещё раз через минуту";
+  if(m==="NO_BOT_TOKEN") return "Бот не подключён: команда уже чинит";
   if(m==="NO_TG") return "Открой UniShift через Telegram";
   if(m==="FORBIDDEN") return "Нет доступа";
   if(m==="VACANCY_CLOSED") return "Вакансия уже закрыта";
@@ -730,7 +732,7 @@ function errMsg(e){
   if(m==="NET"||/fetch|network/i.test(m)) return "Нет связи с сервером. Проверь интернет";
   return "Ошибка: "+m;
 }
-function track(name, details){ try{ fetch(CONFIG.API_URL,{method:"POST",keepalive:true,body:JSON.stringify({action:"event",data:{tgId:tgUser?String(tgUser.id):"",event:name,source:SOURCE,details:details||""}})}).catch(()=>{}); }catch(e){} }
+function track(name, details){ try{ fetch(CONFIG.API_URL,{method:"POST",keepalive:true,body:JSON.stringify({action:"event",initData:inTg?tg.initData:"",data:{tgId:tgUser?String(tgUser.id):"",event:name,source:SOURCE,details:details||""}})}).catch(()=>{}); }catch(e){} }
 function askWrite(){ try{ if(inTg && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9")) tg.requestWriteAccess(()=>{}); }catch(e){} }
 
 /* ---------- навигация ---------- */
