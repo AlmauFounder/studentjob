@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0d1322">
+<meta name="theme-color" content="#000000">
 <title>StudentJob — окно основателя</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Unbounded:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,400..600,0..1&display=swap" rel="stylesheet">
 <script>
 /* ===================== НАСТРОЙКИ ===================== */
@@ -22,142 +22,168 @@ const CONFIG = {
 /* ==================================================== */
 </script>
 <style>
-:root{--bg:#0d1322;--panel:#121a2d;--navy:#1f2a44;--ink:#f1e9db;--muted:#a8a397;--soft:#7d7a73;--gold:#c6a75e;--gold-hi:#dcc285;--gold-bg:rgba(198,167,94,.14);
---line:rgba(232,220,200,.11);--line-2:rgba(232,220,200,.2);--field:rgba(232,220,200,.045);--card:linear-gradient(180deg,rgba(232,220,200,.055),rgba(232,220,200,.02));
---amber:#e3a77c;--amber-bg:rgba(227,167,124,.13);--red:#e88080;--red-bg:rgba(232,128,128,.12);--blue:#8fb4e8;--blue-bg:rgba(143,180,232,.12);--glow:rgba(198,167,94,.45);--on-gold:#141c2f}
+:root{--bg:#000;--void:#000;--ink:#EEF0FA;--muted:#8D8FA8;--soft:#6E7090;--lilac:#B4A2FF;--sky:#7DB4FF;--mint:#8EE6C9;--amber:#F5C88E;--red:#FF8FA3;--gold:#B4A2FF;
+--grad:linear-gradient(120deg,#C9B8FF 0%,#93BBFF 100%);--on-grad:#0B0A1A;
+--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);--field:rgba(255,255,255,.045);--field-2:rgba(255,255,255,.08);
+--surf:rgba(255,255,255,.04);--surf-dense:rgba(9,9,15,.78);
+--lilac-bg:rgba(180,162,255,.14);--lilac-tx:#D3C8FF;--mint-bg:rgba(142,230,201,.12);--mint-tx:#A9F0D8;--amber-bg:rgba(245,200,142,.12);--amber-tx:#F7D3A3;--red-bg:rgba(255,143,163,.12);--red-tx:#FFB0BF;--sky-bg:rgba(125,180,255,.12);--sky-tx:#B3D3FF;
+--disp:Unbounded,Onest,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:dark}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px 420px at 90% -10%,rgba(198,167,94,.14),transparent 65%),radial-gradient(600px 500px at -10% 40%,rgba(31,42,68,.9),transparent 70%),var(--bg)}
+html{background:#000}
+html,body{color:var(--ink);font:400 14px/1.5 Onest,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:dark;-webkit-font-smoothing:antialiased}
+/* aurora (fixed, behind everything) */
+body{background:transparent}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(80px);will-change:transform}
+body::before{width:900px;height:620px;right:-260px;top:-300px;background:radial-gradient(closest-side,rgba(111,91,255,.5),rgba(111,91,255,0));animation:drift1 26s ease-in-out infinite alternate}
+body::after{width:760px;height:560px;right:120px;top:-330px;background:radial-gradient(closest-side,rgba(77,141,255,.36),rgba(77,141,255,0));animation:drift2 30s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,50px) scale(1.12)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1)}to{transform:translate(80px,30px) scale(.94)}}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-select option{background:#1f2a44}
-a{color:var(--gold-hi);text-decoration:none}
+select option{background:#14141f}
+a{color:var(--lilac-tx);text-decoration:none}
+:focus-visible{outline:2px solid #B4A2FF;outline-offset:2px}
 .ic{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;vertical-align:middle;overflow:hidden;max-width:1.2em;font-variation-settings:"FILL" 0,"wght" 400}
-em.s{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;color:var(--gold-hi)}
+em.s{font-style:normal;color:inherit;font-family:inherit}
 .hidden{display:none!important}
 /* layout */
-.shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
-aside{border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;background:rgba(13,19,34,.6);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
-.brand .lg{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--gold-bg);border:1px solid rgba(220,194,133,.55);color:var(--gold-hi);max-width:none;font-size:22px;font-variation-settings:"FILL" 1}
-.brand b{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 20px}
+.brand .lg{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;background:var(--lilac-bg);border:1px solid rgba(180,162,255,.4);color:var(--lilac);max-width:none;font-size:22px;font-variation-settings:"FILL" 1}
+.brand b{display:block;font-family:var(--disp);font-size:14px;font-weight:400;letter-spacing:-.02em}
 .brand small{color:var(--muted);font-size:12px}
-.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;color:var(--muted);font-weight:500;text-align:left}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border-radius:999px;color:var(--muted);font-weight:500;text-align:left}
 .nav-btn:hover{background:var(--field);color:var(--ink)}
-.nav-btn.on{background:var(--gold-bg);color:var(--gold-hi);box-shadow:inset 0 0 0 1px rgba(198,167,94,.3)}
-.nav-btn .cnt{margin-left:auto;font-size:11px;font-weight:700;background:var(--gold);color:var(--on-gold);border-radius:999px;padding:1px 7px}
+.nav-btn.on{background:var(--lilac-bg);color:var(--lilac-tx);box-shadow:inset 0 0 0 1px rgba(180,162,255,.32)}
+.nav-btn .cnt{margin-left:auto;font-size:11px;font-weight:600;background:var(--grad);color:var(--on-grad);border-radius:999px;padding:1px 8px}
 .nav-btn .cnt.muted{background:var(--field);color:var(--muted)}
 aside .grow{flex:1}
-main{padding:22px 28px 60px;min-width:0}
-.topbar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.topbar h1{font-size:26px;font-weight:600;letter-spacing:-.02em;flex:1}
-.upd{color:var(--soft);font-size:12px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap}
-.btn.gold{background:linear-gradient(180deg,#e3cb93,var(--gold));color:var(--on-gold);box-shadow:0 8px 24px -10px var(--glow)}
-.btn.ghost{background:var(--field);border:1px solid var(--line-2)}
-.btn.ghost:hover{border-color:rgba(220,194,133,.5)}
-.btn.danger{background:var(--red-bg);color:var(--red);border:1px solid rgba(232,128,128,.3)}
+main{padding:30px 36px 70px;min-width:0}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:26px;flex-wrap:wrap}
+.topbar h1{font-family:var(--disp);font-size:38px;font-weight:400;letter-spacing:-.02em;line-height:1.1;flex:1;min-width:0}
+.upd{color:var(--muted);font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn.gold{background:var(--grad);color:var(--on-grad);box-shadow:0 10px 40px -12px rgba(150,140,255,.65)}
+.btn.ghost{background:var(--field);border:1px solid var(--line-2);color:var(--ink)}
+.btn.ghost:hover{background:var(--field-2);border-color:rgba(180,162,255,.5)}
+.btn.danger{background:var(--red-bg);color:var(--red-tx);border:1px solid rgba(255,143,163,.32)}
 .btn[disabled]{opacity:.5;pointer-events:none}
 .btn .ic{font-size:18px}
 /* cards & tiles */
 .grid{display:grid;gap:14px}
-.tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.tile b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--gold-hi)}
-.tile small{color:var(--muted);font-size:12px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.tile{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.tile b{display:block;font-family:var(--disp);font-size:32px;font-weight:300;letter-spacing:-.03em;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.tile small{color:var(--muted);font-size:13px}
 .tile.warn b{color:var(--amber)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.panel h3{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:28px;padding:22px}
+.panel h3{font-size:16px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.panel h3 .ic{color:var(--lilac)}
 .cols{grid-template-columns:2fr 1fr;margin-top:14px}
 .attn{display:flex;flex-direction:column;gap:8px}
-.attn button{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--field);border:1px solid var(--line);text-align:left;width:100%}
-.attn button:hover{border-color:rgba(220,194,133,.45)}
-.attn b{color:var(--gold-hi);font-size:18px;min-width:26px}
-.funnel .row{display:grid;grid-template-columns:190px 1fr 60px;align-items:center;gap:10px;margin:7px 0}
-.funnel .bar{height:22px;border-radius:7px;background:var(--field);overflow:hidden}
-.funnel .bar i{display:block;height:100%;background:linear-gradient(90deg,rgba(220,194,133,.7),rgba(198,167,94,.35));border-radius:7px}
+.attn button{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:999px;background:var(--field);border:1px solid var(--line);text-align:left;width:100%;font-size:13px}
+.attn button:hover{background:var(--field-2);border-color:rgba(180,162,255,.45)}
+.attn b{font-family:var(--disp);font-weight:400;color:var(--lilac-tx);font-size:16px;min-width:28px;font-variant-numeric:tabular-nums}
+.funnel .row{display:grid;grid-template-columns:190px 1fr 60px;align-items:center;gap:10px;margin:8px 0}
+.funnel .bar{height:14px;border-radius:999px;background:var(--field);overflow:hidden}
+.funnel .bar i{display:block;height:100%;background:var(--grad);border-radius:999px;opacity:.85}
 .funnel span{color:var(--muted);font-size:13px}
-.funnel b{text-align:right}
+.funnel b{text-align:right;font-variant-numeric:tabular-nums}
 .chart svg{width:100%;height:200px;display:block}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:999px;margin-right:6px;vertical-align:-1px}
 /* toolbar & table */
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.chip{border:1px solid var(--line-2);background:var(--field);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
-.chip.on{background:linear-gradient(180deg,#e3cb93,var(--gold));color:var(--on-gold);border-color:transparent}
-.search{flex:1;min-width:200px;max-width:340px;display:flex;align-items:center;gap:6px;background:var(--field);border:1px solid var(--line-2);border-radius:999px;padding:6px 12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{border:1px solid var(--line-2);background:var(--field);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500;color:var(--ink)}
+.chip:hover{background:var(--field-2)}
+.chip.on{background:var(--grad);color:var(--on-grad);border-color:transparent;font-weight:600}
+.search{flex:1;min-width:200px;max-width:340px;display:flex;align-items:center;gap:6px;background:var(--field);border:1px solid var(--line-2);border-radius:999px;padding:6px 14px}
+.search:focus-within{border-color:var(--lilac)}
 .search input{background:none;border:0;outline:none;width:100%}
-.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.search input::placeholder,.input::placeholder{color:var(--soft)}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--surf-dense)}
 table{width:100%;border-collapse:collapse;min-width:720px}
-th{position:sticky;top:0;background:#151e33;text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
-td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:#0a0a11;text-align:left;font-size:12px;color:var(--muted);font-weight:500;padding:12px 14px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 tbody tr{cursor:pointer}
-tbody tr:hover td{background:rgba(232,220,200,.035)}
+tbody tr:hover td{background:rgba(180,162,255,.06)}
 td small{display:block;color:var(--muted);font-size:12px}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--field);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.badge.g{background:var(--gold-bg);border-color:rgba(198,167,94,.35);color:var(--gold-hi)}
-.badge.a{background:var(--amber-bg);border-color:rgba(227,167,124,.3);color:var(--amber)}
-.badge.r{background:var(--red-bg);border-color:rgba(232,128,128,.3);color:var(--red)}
-.badge.b{background:var(--blue-bg);border-color:rgba(143,180,232,.3);color:var(--blue)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--field);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.g{background:var(--mint-bg);border-color:rgba(142,230,201,.3);color:var(--mint-tx)}
+.badge.a{background:var(--amber-bg);border-color:rgba(245,200,142,.3);color:var(--amber-tx)}
+.badge.r{background:var(--red-bg);border-color:rgba(255,143,163,.3);color:var(--red-tx)}
+.badge.b{background:var(--lilac-bg);border-color:rgba(180,162,255,.32);color:var(--lilac-tx)}
 .empty{padding:40px;text-align:center;color:var(--muted)}
 /* drawer */
-.overlay{position:fixed;inset:0;background:rgba(5,8,16,.55);backdrop-filter:blur(2px);z-index:40}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:#10182a;border-left:1px solid var(--line-2);z-index:41;display:flex;flex-direction:column;animation:slide .2s ease-out}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:rgba(9,9,15,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid var(--line-2);z-index:41;display:flex;flex-direction:column;animation:slide .2s ease-out}
 @keyframes slide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
-.drawer header{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
-.drawer header h2{flex:1;font-size:18px;font-weight:600}
-.drawer .body{flex:1;overflow:auto;padding:18px}
-.drawer footer{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
-.x{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--field);border:1px solid var(--line-2)}
-.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.drawer header{display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.drawer header h2{flex:1;font-family:var(--disp);font-size:20px;font-weight:400;letter-spacing:-.02em}
+.drawer .body{flex:1;overflow:auto;padding:22px}
+.drawer footer{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.x{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:var(--field);border:1px solid var(--line-2)}
+.x:hover{background:var(--field-2)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
 .kv:last-child{border-bottom:0}
 .kv span{color:var(--muted);font-size:13px}
-.sec{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:18px 0 8px}
+.sec{font-size:13px;color:var(--muted);font-weight:500;margin:22px 0 8px}
 .sec:first-child{margin-top:0}
-.mini{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
-.mini:hover{border-color:rgba(220,194,133,.4)}
+.mini{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;cursor:pointer}
+.mini:hover{background:var(--field-2);border-color:rgba(180,162,255,.4)}
 .mini b{display:block}
 .mini small{color:var(--muted)}
 .field{margin-bottom:12px}
-.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
-.input{width:100%;background:var(--field);border:1px solid var(--line-2);border-radius:10px;padding:9px 11px;outline:none}
-.input:focus{border-color:var(--gold)}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.input{width:100%;background:var(--field);border:1px solid var(--line-2);border-radius:14px;padding:10px 14px;outline:none}
+.input:focus{border-color:var(--lilac);background:var(--field-2)}
 textarea.input{min-height:80px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* modal */
-.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(5,8,16,.6)}
-.modal .box{width:min(460px,100%);background:#141d31;border:1px solid var(--line-2);border-radius:18px;padding:20px}
-.modal h3{font-size:17px;margin-bottom:8px}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal .box{width:min(460px,100%);background:rgba(12,12,20,.96);border:1px solid var(--line-2);border-radius:28px;padding:24px}
+.modal h3{font-family:var(--disp);font-size:18px;font-weight:400;letter-spacing:-.02em;margin-bottom:10px}
 .modal p{color:var(--muted);margin-bottom:14px}
 .modal .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 /* login */
 .login{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login .box{width:min(380px,100%);text-align:center}
-.login .lg{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:var(--gold-bg);border:1px solid rgba(220,194,133,.55);color:var(--gold-hi);font-size:32px;max-width:none;box-shadow:0 0 40px -6px var(--glow)}
-.login h1{font-size:26px;font-weight:600;margin-bottom:6px}
-.login p{color:var(--muted);margin-bottom:18px}
-.login .input{text-align:center;padding:12px;font-size:15px;margin-bottom:10px}
+.login .box{width:min(400px,100%);text-align:center;background:var(--surf);border:1px solid var(--line);border-radius:28px;padding:34px 28px}
+.login .lg{width:64px;height:64px;margin:0 auto 16px;border-radius:999px;display:grid;place-items:center;background:var(--lilac-bg);border:1px solid rgba(180,162,255,.4);color:var(--lilac);font-size:30px;max-width:none}
+.login h1{font-family:var(--disp);font-size:28px;font-weight:400;letter-spacing:-.02em;margin-bottom:8px}
+.login p{color:var(--muted);margin-bottom:20px}
+.login .input{text-align:center;padding:12px;font-size:15px;margin-bottom:10px;border-radius:999px}
 .login .btn{width:100%;justify-content:center;padding:12px}
 .login label.rem{display:flex;gap:8px;justify-content:center;align-items:center;color:var(--muted);font-size:13px;margin:4px 0 14px}
-.err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--on-gold);padding:10px 16px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.login label.rem input{accent-color:#B4A2FF}
+.err{color:var(--red-tx);font-size:13px;min-height:18px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--on-grad);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .loader{display:flex;justify-content:center;padding:60px}
-.loader i{width:30px;height:30px;border:3px solid var(--line-2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+.loader i{width:30px;height:30px;border:3px solid var(--line-2);border-top-color:var(--lilac);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.note{display:flex;gap:10px;background:var(--amber-bg);border:1px solid rgba(227,167,124,.25);color:var(--amber);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.note{display:flex;gap:10px;background:var(--amber-bg);border:1px solid rgba(245,200,142,.28);color:var(--amber-tx);border-radius:20px;padding:10px 16px;font-size:13px;margin-bottom:14px}
+.note .ic{flex:none}
 /* mobile */
 @media(max-width:860px){
   .shell{grid-template-columns:1fr}
   aside{position:sticky;top:0;height:auto;z-index:20;flex-direction:row;overflow-x:auto;padding:8px;gap:4px;border-right:0;border-bottom:1px solid var(--line)}
   aside .brand,aside .grow,aside .side-extra{display:none}
-  .nav-btn{width:auto;white-space:nowrap;padding:8px 12px}
-  main{padding:16px 14px 60px}
+  .nav-btn{width:auto;white-space:nowrap;padding:8px 14px}
+  main{padding:20px 14px 60px}
+  .topbar h1{font-size:28px}
   .cols{grid-template-columns:1fr}
-  .funnel .row{grid-template-columns:120px 1fr 44px}
-  .kv{grid-template-columns:120px 1fr}
+  .funnel .row{grid-template-columns:110px 1fr 40px}
+  .kv{grid-template-columns:110px 1fr}
+  .tile b{font-size:26px}
+  .panel{padding:18px;border-radius:24px}
+  body::before{width:600px;height:460px;right:-260px}
+  body::after{display:none}
 }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* цифры: в Unbounded ноль похож на «О», поэтому числа — в Onest */
+.tile b{font-family:Onest,sans-serif;font-weight:500;letter-spacing:-.02em}.attn b{font-family:Onest,sans-serif;font-weight:600}
 </style>
 </head>
 <body>
@@ -189,6 +215,7 @@ textarea.input{min-height:80px;resize:vertical}
     <button class="nav-btn" data-tab="apps"><span class="ic">send</span>Отклики<span class="cnt hidden" id="cntApps"></span></button>
     <button class="nav-btn" data-tab="students"><span class="ic">school</span>Студенты</button>
     <button class="nav-btn" data-tab="employers"><span class="ic">storefront</span>Работодатели</button>
+    <button class="nav-btn" data-tab="ratings"><span class="ic">gavel</span>Жалобы и оценки<span class="cnt hidden" id="cntRat"></span></button>
     <button class="nav-btn" data-tab="deletions"><span class="ic">delete</span>Удаление<span class="cnt hidden" id="cntDel"></span></button>
     <div class="grow"></div>
     <a class="nav-btn side-extra" id="sheetLink" target="_blank" rel="noopener"><span class="ic">table</span>Открыть таблицу</a>
@@ -219,7 +246,7 @@ const store={get(k){try{return localStorage.getItem("sja_"+k);}catch(e){return n
   sget(k){try{return sessionStorage.getItem("sja_"+k);}catch(e){return null;}},sset(k,v){try{sessionStorage.setItem("sja_"+k,v);}catch(e){}}};
 const tg=(window.Telegram&&window.Telegram.WebApp)||null;
 const inTg=!!(tg&&tg.initData);
-if(inTg){try{tg.ready();tg.expand();tg.setHeaderColor("#0d1322");tg.setBackgroundColor("#0d1322");}catch(e){}}
+if(inTg){try{tg.ready();tg.expand();tg.setHeaderColor("#000000");tg.setBackgroundColor("#000000");}catch(e){}}
 
 const ST_VAC={"на проверке":["На проверке","a"],"опубликована":["Опубликована","g"],"закрыта":["Закрыта",""],"отклонена":["Отклонена","r"]};
 const ST_PAY={"ждём оплату":["Ждёт оплаты","a"],"оплата заявлена":["Оплата заявлена","b"],"оплачено":["Оплачено","g"],"возврат":["Возврат","r"],"не требуется":["Пилот",""]};
@@ -266,15 +293,16 @@ async function boot(){
 }
 
 /* ---------- данные ---------- */
-let D=null, tab="overview";
+let D=null, R={pending:[],recent:[]}, tab="overview";
 const F={vacStatus:"на проверке",vacQ:"",appStatus:"all",appQ:"",stQ:"",empQ:""};
 async function load(silent){
   if(!silent) $("view").innerHTML='<div class="loader"><i></i></div>';
   try{ D=await api("adminAll"); }catch(e){ $("view").innerHTML=`<div class="empty">${esc(errMsg(e))}</div>`; return; }
+  try{ R=await api("adminRatings"); }catch(e){ R={pending:[],recent:[]}; }
   $("upd").textContent="обновлено "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
   $("botNote").classList.toggle("hidden",!!D.bot);
   const pend=D.vacancies.filter(v=>v.status==="на проверке").length+D.vacancies.filter(v=>v.payment==="оплата заявлена").length;
-  setCnt("cntPending",pend); setCnt("cntApps",D.applications.filter(a=>a.status==="новый").length,true); setCnt("cntDel",D.deletions.filter(x=>!/удалено/.test(x.status)).length);
+  setCnt("cntPending",pend); setCnt("cntApps",D.applications.filter(a=>a.status==="новый").length,true); setCnt("cntDel",D.deletions.filter(x=>!/удалено/.test(x.status)).length); setCnt("cntRat",R.pending.length);
   render();
 }
 function setCnt(id,n,muted){const el=$(id);el.textContent=n;el.classList.toggle("hidden",!n);el.classList.toggle("muted",!!muted);}
@@ -295,9 +323,9 @@ function employers(){
 /* ---------- рендер ---------- */
 function render(){
   if(!D) return;
-  const T={overview:"Обзор",vacancies:"Вакансии",apps:"Отклики",students:"Студенты",employers:"Работодатели",deletions:"Запросы на удаление"};
+  const T={overview:"Обзор",vacancies:"Вакансии",apps:"Отклики",students:"Студенты",employers:"Работодатели",ratings:"Жалобы и оценки",deletions:"Запросы на удаление"};
   $("title").innerHTML=esc(T[tab]);
-  ({overview:rOverview,vacancies:rVacancies,apps:rApps,students:rStudents,employers:rEmployers,deletions:rDeletions})[tab]();
+  ({overview:rOverview,vacancies:rVacancies,apps:rApps,students:rStudents,employers:rEmployers,ratings:rRatings,deletions:rDeletions})[tab]();
 }
 function rOverview(){
   const V=D.vacancies,A=D.applications,S=D.students;
@@ -311,11 +339,12 @@ function rOverview(){
     <div class="grid tiles">${tile(D.uniqueOpeners,"открыли аппку")}${tile(S.length,"анкет студентов")}${tile(emps,"работодателей")}${tile(V.length,"вакансий всего")}${tile(V.filter(v=>v.status==="опубликована").length,"опубликовано")}${tile(A.length,"откликов")}${tile(hired,"нанято")}${tile(money(paid*(D.price||2000)),"выручка ("+paid+" оплат)")}</div>
     <div class="grid cols">
       <div class="panel chart"><h3><span class="ic">bar_chart</span>Активность по дням</h3>${chart(D.byDay)}
-        <div class="legend"><span><i style="background:#c6a75e"></i>открыли аппку</span><span><i style="background:#8fb4e8"></i>новые анкеты</span><span><i style="background:#e3a77c"></i>отклики</span></div></div>
+        <div class="legend"><span><i style="background:#B4A2FF"></i>открыли аппку</span><span><i style="background:#7DB4FF"></i>новые анкеты</span><span><i style="background:#8EE6C9"></i>отклики</span></div></div>
       <div class="panel"><h3><span class="ic">priority_high</span>Требует внимания</h3><div class="attn">
         <button data-go="vacancies" data-f="на проверке"><b>${pend}</b>вакансий ждут проверки</button>
         <button data-go="vacancies" data-f="pay"><b>${payClaim}</b>работодателей заявили оплату</button>
         <button data-go="apps" data-f="новый"><b>${newApps}</b>новых откликов без ответа</button>
+        <button data-go="ratings"><b>${R.pending.length}</b>жалоб ждут проверки</button>
         <button data-go="deletions"><b>${dels}</b>запросов на удаление данных</button>
       </div></div>
     </div>
@@ -333,10 +362,10 @@ function chart(days){
   const W=640,H=200,P=24,n=days.length,max=Math.max(1,...days.map(d=>Math.max(d.opens,d.students,d.apps)));
   const gw=(W-P*2)/n, bw=Math.min(14,gw/4);
   let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
-  for(let i=0;i<=4;i++){const y=P+(H-P*2)*i/4;s+=`<line x1="${P}" x2="${W-P}" y1="${y}" y2="${y}" stroke="rgba(232,220,200,.08)"/>`;}
-  days.forEach((d,i)=>{const x=P+gw*i+gw/2;[[d.opens,"#c6a75e"],[d.students,"#8fb4e8"],[d.apps,"#e3a77c"]].forEach(([v,c],j)=>{const h=(H-P*2)*v/max;s+=`<rect x="${x+(j-1.5)*bw}" y="${H-P-h}" width="${bw-2}" height="${h}" rx="2" fill="${c}"><title>${d.day}: ${v}</title></rect>`;});
-    if(n<=14||i%2===0) s+=`<text x="${x}" y="${H-6}" fill="#7d7a73" font-size="10" text-anchor="middle">${d.day.slice(8,10)}.${d.day.slice(5,7)}</text>`;});
-  s+=`<text x="${P}" y="${P-8}" fill="#7d7a73" font-size="10">${max}</text></svg>`;
+  for(let i=0;i<=4;i++){const y=P+(H-P*2)*i/4;s+=`<line x1="${P}" x2="${W-P}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.09)"/>`;}
+  days.forEach((d,i)=>{const x=P+gw*i+gw/2;[[d.opens,"#B4A2FF"],[d.students,"#7DB4FF"],[d.apps,"#8EE6C9"]].forEach(([v,c],j)=>{const h=(H-P*2)*v/max;s+=`<rect x="${x+(j-1.5)*bw}" y="${H-P-h}" width="${bw-2}" height="${h}" rx="3" fill="${c}"><title>${d.day}: ${v}</title></rect>`;});
+    if(n<=14||i%2===0) s+=`<text x="${x}" y="${H-6}" fill="#8D8FA8" font-size="10" text-anchor="middle">${d.day.slice(8,10)}.${d.day.slice(5,7)}</text>`;});
+  s+=`<text x="${P}" y="${P-8}" fill="#8D8FA8" font-size="10">${max}</text></svg>`;
   return s;
 }
 function toolbar(chips,cur,key,q,qKey,ph){
@@ -383,6 +412,31 @@ function rEmployers(){
    ${L.map(e=>`<tr data-emp="${esc(e.key)}"><td><b>${esc(e.company)}</b><small>БИН ${esc(e.bin||"—")}</small></td><td>${esc(e.contact)}<small>${esc(e.phone)}${e.telegram?" · "+esc(e.telegram):""}</small></td><td>${e.vac.length}</td><td>${e.apps}</td><td>${e.hired}</td><td>${e.paid}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Работодателей пока нет</div>`);
   bindToolbar(); $("view").querySelectorAll("[data-emp]").forEach(r=>r.onclick=()=>openEmployer(r.dataset.emp));
 }
+function rRatings(){
+  const pts=p=>`<b style="color:${p>=0?"var(--mint)":"var(--red)"}">${p>0?"+":""}${p}</b>`;
+  const who=x=>x.role==="студент → работодатель"?"Студент → работодатель":x.role==="работодатель → студент"?"Работодатель → студент":x.role==="трата"?"Трата баллов":"Система";
+  const pend=R.pending.map(x=>`<div class="panel" style="margin-bottom:12px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span class="badge a">на проверке</span><span class="badge">${esc(who(x))}</span>${pts(x.points)}<small style="color:var(--muted)">${fmtDate(x.time)}</small></div>
+      <h3 style="margin-bottom:6px">${esc(x.event.charAt(0).toUpperCase()+x.event.slice(1))}</h3>
+      ${kv("Вакансия",esc(x.position)+" · "+esc(x.company))}${kv("Кто жалуется",esc(x.fromName))}${kv("На кого",esc(x.toName))}${kv("Комментарий",esc(x.comment))}
+      <div class="field" style="margin-top:10px"><label>Что выяснили (увидят обе стороны)</label><textarea class="input" data-note="${esc(x.id)}" placeholder="Позвонили обеим сторонам, проверили переписку…"></textarea></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" data-res="${esc(x.id)}" data-dec="засчитано"><span class="ic">gavel</span>Подтвердить</button><button class="btn ghost" data-res="${esc(x.id)}" data-dec="отклонено">Не подтвердилась</button></div>
+      ${x.event==="не выплатил"?`<p class="upd" style="margin-top:8px">При подтверждении все опубликованные вакансии работодателя закроются. Две подтверждённые невыплаты — запрет на новые вакансии.</p>`:""}</div>`).join("");
+  const rec=R.recent.filter(x=>x.role!=="трата");
+  $("view").innerHTML=`<p class="upd" style="margin-bottom:12px">Серьёзные жалобы студентов (невыплата, неполная оплата, плохое обращение, обман с оформлением) ждут вашего решения. Позвоните обеим сторонам и решите. Обычные отметки засчитываются сразу, их можно отменить по апелляции.</p>
+    ${pend||`<div class="empty" style="padding:20px">Жалоб на проверке нет</div>`}
+    <div class="sec">Последние отметки</div>
+    ${rec.length?`<div class="tbl-wrap"><table><thead><tr><th>Событие</th><th>Кто → кому</th><th>Баллы</th><th>Статус</th><th>Когда</th><th></th></tr></thead><tbody>
+    ${rec.map(x=>`<tr style="cursor:default"><td><b>${esc(x.event)}</b><small>${esc(x.position)} · ${esc(x.company)}${x.comment?" · «"+esc(x.comment)+"»":""}</small></td><td>${esc(x.fromName)}<small>→ ${esc(x.toName)}</small></td><td>${pts(x.points)}</td>
+      <td>${x.status==="засчитано"?'<span class="badge g">засчитано</span>':'<span class="badge r">отклонено</span>'}<small>${esc(x.decision||"")}</small></td><td>${fmtDate(x.time)}</td>
+      <td style="text-align:right">${x.role==="система"?"":x.status==="засчитано"?`<button class="btn ghost" data-res="${esc(x.id)}" data-dec="отклонено">Отменить</button>`:`<button class="btn ghost" data-res="${esc(x.id)}" data-dec="засчитано">Засчитать</button>`}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty" style="padding:16px">Отметок пока нет</div>`}`;
+  $("view").querySelectorAll("[data-res]").forEach(b=>b.onclick=async()=>{
+    const n=$("view").querySelector(`[data-note="${b.dataset.res}"]`), note=n?n.value.trim():"";
+    b.disabled=true;
+    try{ await api("adminResolveRating",{id:b.dataset.res,decision:b.dataset.dec,note}); toast(b.dataset.dec==="засчитано"?"Засчитано, стороны получат уведомление":"Отклонено, стороны получат уведомление"); await load(true); }
+    catch(e){ toast(errMsg(e)); b.disabled=false; }
+  });
+}
 function rDeletions(){
   const L=D.deletions;
   $("view").innerHTML=`<p class="upd" style="margin-bottom:12px">Люди, нажавшие «Удалить мои данные». Удалите их анкету и отклики в течение 3 дней.</p>`+
@@ -410,7 +464,7 @@ function openVac(id){
   const body=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${badge(ST_VAC,v.status)}<span class="badge">${esc(v.tariff||"Пилот")}</span>${v.tariff==="Стандарт"?badge(ST_PAY,v.payment):""}</div>
     <div class="sec">Проверка компании</div>${kv("Компания",esc(v.company))}${kv("БИН/ИИН",esc(v.bin))}${kv("Сфера",esc(v.type))}${kv("Адрес",esc(v.address)+(v.district?"<br><small style='color:var(--muted)'>"+esc(v.district)+" р-н</small>":""))}
     ${kv("Контакт",esc(v.contact))}${kv("Телефон",contact(v.phone))}${kv("Telegram",v.telegram?contact(v.telegram.startsWith("@")?v.telegram:"@"+v.telegram):"")}
-    <div class="sec">Условия</div>${kv("Должность",esc(v.position))}${kv("Дни и часы",esc(v.days)+" · "+esc(v.from)+"–"+esc(v.to))}${kv("Ставка",money(v.pay)+"/ч · "+esc(v.payout))}
+    <div class="sec">Условия</div>${kv("Должность",esc(v.position))}${kv("Оформление",esc(v.format||"обсуждается при найме"))}${kv("Дни и часы",esc(v.days)+" · "+esc(v.from)+"–"+esc(v.to))}${kv("Ставка",money(v.pay)+"/ч · "+esc(v.payout))}
     ${kv("Без опыта",esc(v.noExp))}${kv("Обязанности",esc(v.duties))}${kv("Требования",esc(v.requirements))}${kv("Рядом с вузами",esc(v.nearUnis))}
     <div class="sec">Решение</div><div class="field"><label>Заметка команды / причина отказа (увидит работодатель при отказе)</label><textarea class="input" id="vNote">${esc(v.note||"")}</textarea></div>
     <div class="sec">Отклики (${apps.length})</div>${apps.length?apps.map(a=>`<div class="mini" data-app="${esc(a.id)}"><b>${esc(a.name)} ${badge(ST_APP,a.status)}</b><small>${esc(a.uni)} · ${fmtDate(a.created)}</small></div>`).join(""):`<p class="upd">Пока нет</p>`}

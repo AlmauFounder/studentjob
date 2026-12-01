@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d1322">
+<meta name="theme-color" content="#000000">
 <title>StudentJob Almaty</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Unbounded:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,400..600,0..1&display=swap" rel="stylesheet">
 <script>
 /* ===================== НАСТРОЙКИ (меняйте только здесь) ===================== */
@@ -29,149 +29,152 @@ const CONFIG = {
 </script>
 <style>
 :root{
-  --blue:#c6a75e;--blue-d:#dcc285;--blue-bg:rgba(198,167,94,.14);
-  --ink:#f1e9db;--muted:#a8a397;--soft:#7d7a73;
-  --bg:#0d1322;--navy:#1f2a44;--card:linear-gradient(180deg,rgba(232,220,200,.06),rgba(232,220,200,.02));
-  --field:rgba(232,220,200,.045);--line:rgba(232,220,200,.12);--line-2:rgba(232,220,200,.2);
-  --green:#c6a75e;--green-bg:rgba(198,167,94,.14);--amber:#e3a77c;--amber-bg:rgba(227,167,124,.13);--red:#e88080;--red-bg:rgba(232,128,128,.12);
-  --glow:rgba(198,167,94,.45);--on-gold:#141c2f;
-  --serif:"Playfair Display",Georgia,serif;
-  --r:18px;
+  --blue:#B4A2FF;--blue-d:#D3C8FF;--blue-bg:rgba(180,162,255,.14);
+  --ink:#EEF0FA;--muted:#8D8FA8;--soft:#7A7C96;
+  --bg:#000000;--navy:#0B0A1A;--card:rgba(255,255,255,.045);
+  --field:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);
+  --green:#8EE6C9;--green-bg:rgba(142,230,201,.12);--amber:#F7D3A3;--amber-bg:rgba(245,200,142,.12);--red:#FFB0BF;--red-bg:rgba(255,143,163,.12);
+  --glow:rgba(150,140,255,.65);--on-gold:#0B0A1A;
+  --sky:#7DB4FF;--glass-2:rgba(255,255,255,.08);
+  --grad:linear-gradient(120deg,#C9B8FF 0%,#93BBFF 100%);
+  --display:"Unbounded","Onest",sans-serif;
+  --r:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent;color-scheme:dark}
+html,body{background:#000;color:var(--ink);font:400 15px/1.45 Onest,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent;color-scheme:dark}
 body{min-height:100vh;overscroll-behavior-y:none}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(520px 340px at 85% -8%,rgba(198,167,94,.18),transparent 65%),
-  radial-gradient(480px 420px at -15% 40%,rgba(31,42,68,.95),transparent 70%),
-  radial-gradient(420px 360px at 110% 85%,rgba(31,42,68,.8),transparent 70%),var(--bg)}
+  radial-gradient(520px 360px at 12% -6%,rgba(111,91,255,.34),transparent 70%),
+  radial-gradient(480px 340px at 96% 2%,rgba(77,141,255,.26),transparent 70%),
+  radial-gradient(420px 300px at 55% 14%,rgba(185,140,255,.14),transparent 70%),#000}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-select option{background:#1f2a44;color:var(--ink)}
+:focus-visible{outline:2px solid #B4A2FF;outline-offset:2px}
+select option{background:#14122a;color:var(--ink)}
 .ic{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:"FILL" 0,"wght" 400;vertical-align:middle;overflow:hidden;max-width:1.2em}
 .ic.f{font-variation-settings:"FILL" 1,"wght" 500}
-em.s{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--blue-d)}
+em.s{font-family:inherit;font-style:normal;font-weight:inherit;color:inherit}
 .app{max-width:520px;margin:0 auto;min-height:100vh;position:relative}
 .screen{display:none;min-height:100vh;padding-bottom:110px}
 .screen.on{display:block;animation:in .22s ease-out}
 @keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
 .pad{padding:16px}
-.top{position:sticky;top:0;z-index:5;background:rgba(13,19,34,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;gap:8px;padding:12px 12px 10px}
-.top h2{font-size:17px;font-weight:600;flex:1}
+.top{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;gap:10px;padding:12px 12px 10px}
+.top h2{font-family:var(--display);font-size:16px;font-weight:400;letter-spacing:-.02em;flex:1}
 .top .step{font-size:13px;color:var(--muted)}
-.back{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--field);border:1px solid var(--line-2);color:var(--ink)}
+.back{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;background:var(--field);border:1px solid var(--line-2);color:var(--ink)}
 .progress{height:3px;background:var(--line);border-radius:4px;margin:0 16px 4px;overflow:hidden}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,#e3cb93,var(--blue));border-radius:4px;box-shadow:0 0 12px var(--glow);transition:width .3s}
-h1{font-size:26px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:6px 0 6px}
+.progress i{display:block;height:100%;background:var(--grad);border-radius:4px;transition:width .3s}
+h1{font-family:var(--display);font-size:26px;line-height:1.2;font-weight:400;letter-spacing:-.02em;margin:6px 0 8px}
 .lead{color:var(--muted);margin-bottom:16px}
-.label{font-size:12px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.14em;margin:22px 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.note{display:flex;gap:10px;background:var(--blue-bg);border:1px solid rgba(198,167,94,.25);color:var(--blue-d);border-radius:14px;padding:12px;font-size:14px;margin-top:16px}
-.note.amber{background:var(--amber-bg);border-color:rgba(227,167,124,.25);color:var(--amber)}
-.note.green{background:var(--green-bg);color:var(--blue-d)}
+.label{font-size:13px;font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.note{display:flex;gap:10px;background:var(--blue-bg);border:1px solid rgba(180,162,255,.25);color:var(--blue-d);border-radius:16px;padding:12px 14px;font-size:14px;margin-top:16px}
+.note.amber{background:var(--amber-bg);border-color:rgba(245,200,142,.25);color:var(--amber)}
+.note.green{background:var(--green-bg);border-color:rgba(142,230,201,.25);color:#A9F0D8}
 .brand{display:flex;align-items:center;gap:12px;margin:8px 0 18px}
-.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(180deg,rgba(220,194,133,.3),rgba(198,167,94,.12));border:1px solid rgba(220,194,133,.6);color:var(--blue-d);display:grid;place-items:center;font-size:26px;max-width:none;box-shadow:0 0 30px -6px var(--glow)}
-.brand b{font-size:15px;display:block;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.logo{width:48px;height:48px;border-radius:16px;background:var(--blue-bg);border:1px solid rgba(180,162,255,.4);color:var(--blue-d);display:grid;place-items:center;font-size:26px;max-width:none}
+.brand b{font-family:var(--display);font-size:15px;display:block;font-weight:400;letter-spacing:-.01em}
 .brand small{color:var(--muted)}
 .unis{display:inline-flex;gap:6px;align-items:center;background:var(--field);border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted);margin-bottom:8px}
-.role{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;transition:transform .1s,border-color .2s;backdrop-filter:blur(12px)}
-.role:active{transform:scale(.985);border-color:rgba(220,194,133,.5)}
-.role .ri{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;max-width:none;flex:none;border:1px solid rgba(198,167,94,.35)}
-.role b{display:block;font-size:17px}
+.role{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px;transition:transform .1s,border-color .2s}
+.role:active{transform:scale(.985);border-color:rgba(180,162,255,.5)}
+.role .ri{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;max-width:none;flex:none;border:1px solid rgba(180,162,255,.3)}
+.role b{display:block;font-size:17px;font-weight:600}
 .role span.t{color:var(--muted);font-size:14px}
 .role .chev{margin-left:auto;color:var(--soft)}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px}
-.opt.on{border-color:rgba(220,194,133,.7);background:var(--blue-bg);box-shadow:0 0 24px -12px var(--glow)}
-.opt .chk{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center}
-.opt.on .chk{background:var(--blue);border-color:var(--blue)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;text-align:left;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px}
+.opt.on{border-color:rgba(180,162,255,.6);background:var(--blue-bg)}
+.opt .chk{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;flex:none}
+.opt.on .chk{background:var(--grad);border-color:transparent}
 .opt.on .chk::after{content:"";width:6px;height:10px;border:solid var(--on-gold);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line-2);background:var(--field);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;white-space:nowrap;color:var(--ink)}
-.chip.on{border-color:transparent;background:linear-gradient(180deg,#e3cb93,var(--blue));color:var(--on-gold);box-shadow:0 6px 20px -8px var(--glow)}
+.chip{border:1px solid var(--line-2);background:var(--field);border-radius:999px;padding:11px 16px;min-height:44px;font-size:14px;font-weight:500;white-space:nowrap;color:var(--ink)}
+.chip.on{border-color:transparent;background:var(--grad);color:var(--on-gold);font-weight:600}
 .hscroll{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}
 .hscroll::-webkit-scrollbar{display:none}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);margin-top:12px;cursor:pointer}
 .check input{width:20px;height:20px;margin-top:1px;accent-color:var(--blue);flex:none}
 .field{margin-bottom:12px}
-.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:var(--muted)}
 .field label em{font-style:normal;color:var(--soft);font-weight:400}
-.input{width:100%;background:var(--field);border:1px solid var(--line-2);border-radius:12px;padding:12px;outline:none;color:var(--ink)}
+.input{width:100%;min-height:48px;background:var(--field);border:1px solid var(--line-2);border-radius:14px;padding:12px 14px;outline:none;color:var(--ink)}
 .input::placeholder{color:var(--soft)}
-.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(198,167,94,.15)}
+.input:focus{border-color:var(--blue);background:var(--glass-2);box-shadow:0 0 0 3px rgba(180,162,255,.16)}
 .input.err{border-color:var(--red)}
-textarea.input{min-height:84px;resize:vertical}
+textarea.input{min-height:96px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
-.grid th{font-size:12px;color:var(--muted);font-weight:600;padding:2px}
+.grid th{font-size:12px;color:var(--muted);font-weight:500;padding:2px}
 .grid th.pl{width:58px;text-align:left;font-size:11px;line-height:1.2}
-.grid td button{width:100%;height:40px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:11px;color:var(--soft)}
-.grid td button.on{background:linear-gradient(180deg,rgba(220,194,133,.6),rgba(198,167,94,.35));border-color:rgba(220,194,133,.65);color:var(--ink);font-weight:600;box-shadow:0 0 16px -4px var(--glow)}
+.grid td button{width:100%;height:44px;border-radius:12px;background:var(--field);border:1px solid var(--line);font-size:11px;color:var(--soft)}
+.grid td button.on{background:var(--grad);border-color:transparent;color:var(--on-gold);font-weight:600}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:8px;padding:0 4px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line-2);background:var(--field)}
-.legend i.g{background:var(--blue);border-color:var(--blue)}
-.bottom{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 65%,rgba(13,19,34,0))}
+.legend i.g{background:var(--grad);border-color:transparent}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(0,0,0,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 .bottom .in{max-width:488px;margin:0 auto}
-.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#e3cb93,var(--blue));color:var(--on-gold);font-weight:600;font-size:16px;border-radius:999px;padding:15px;box-shadow:0 0 0 1px rgba(255,240,210,.25) inset,0 10px 30px -10px var(--glow)}
+.btn{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--grad);color:var(--on-gold);font-weight:600;font-size:16px;border-radius:999px;padding:15px;box-shadow:0 10px 40px -12px var(--glow)}
 .btn:active{transform:scale(.99)}
-.btn[disabled]{opacity:.5}
-.btn.ghost{background:var(--field);color:var(--ink);border:1px solid var(--line-2);box-shadow:none}
-.btn.sm{padding:10px 16px;font-size:14px;width:auto}
+.btn[disabled]{opacity:.45;box-shadow:none}
+.btn.ghost{background:var(--glass-2);color:var(--ink);border:1px solid var(--line-2);box-shadow:none}
+.btn.sm{min-height:44px;padding:10px 18px;font-size:14px;width:auto}
 .hint{text-align:center;color:var(--soft);font-size:13px;margin-top:8px}
-.vac{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px;margin:0 16px 12px;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .2s}
-.vac:active{transform:scale(.99);border-color:rgba(220,194,133,.45)}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;background:var(--field);border:1px solid var(--line);color:var(--muted)}
+.vac{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 16px 12px;cursor:pointer;transition:border-color .2s}
+.vac:active{transform:scale(.99);border-color:rgba(180,162,255,.45)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--field);border:1px solid var(--line);color:var(--muted)}
 .badge .ic{font-size:15px}
-.badge.g{background:var(--blue-bg);border-color:rgba(198,167,94,.35);color:var(--blue-d)}
-.badge.b{background:rgba(232,220,200,.07);border-color:var(--line-2);color:var(--ink)}
-.badge.a{background:var(--amber-bg);border-color:rgba(227,167,124,.3);color:var(--amber)}
-.badge.r{background:var(--red-bg);border-color:rgba(232,128,128,.3);color:var(--red)}
-.vac h3{font-size:18px;font-weight:600}
-.vac .co{color:var(--muted);font-size:14px;margin-bottom:8px}
+.badge.g{background:rgba(142,230,201,.12);border-color:rgba(142,230,201,.25);color:#A9F0D8}
+.badge.b{background:var(--blue-bg);border-color:rgba(180,162,255,.25);color:var(--blue-d)}
+.badge.a{background:var(--amber-bg);border-color:rgba(245,200,142,.25);color:var(--amber)}
+.badge.r{background:var(--red-bg);border-color:rgba(255,143,163,.25);color:var(--red)}
+.vac h3{font-family:var(--display);font-size:16px;font-weight:400;letter-spacing:-.02em;line-height:1.3}
+.vac .co{color:var(--muted);font-size:14px;margin:2px 0 8px}
 .meta{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px;margin-top:5px}
 .meta .ic{font-size:18px;color:var(--blue)}
-.pay{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-2)}
-.pay b{font-size:19px;color:var(--blue-d)}
+.pay{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pay b{font-family:var(--display);font-size:18px;font-weight:400;letter-spacing:-.02em;color:var(--blue-d)}
 .pay span{color:var(--muted);font-size:13px}
 .head{padding:16px 16px 6px}
 .hello{display:flex;align-items:center;justify-content:space-between}
-.hello b{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.hello b{font-family:var(--display);font-size:22px;font-weight:400;letter-spacing:-.02em}
 .sum{display:flex;gap:10px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:13px;color:var(--muted)}
 .sum .ic{color:var(--blue)}
 .empty{text-align:center;padding:30px 24px;color:var(--muted)}
 .empty .ic{font-size:44px;max-width:none;color:var(--blue);margin-bottom:8px}
-.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(13,19,34,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.empty b{display:block;color:var(--ink);font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:-.02em;margin-bottom:6px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(10,9,24,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav .in{max-width:520px;margin:0 auto;display:flex}
-.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;font-size:11px;color:var(--soft);font-weight:500}
-.nav button.on{color:var(--blue-d)}
+.nav button{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;font-size:11px;color:var(--soft);font-weight:500}
+.nav button.on{color:var(--blue)}
 .nav button.on .ic{font-variation-settings:"FILL" 1,"wght" 500}
 .kv{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .kv:last-child{border-bottom:0}
 .kv .ic{color:var(--blue);flex:none}
 .kv small{display:block;color:var(--muted);font-size:12px}
 .daysfit{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
-.daysfit div{text-align:center;font-size:12px;font-weight:600;border-radius:8px;padding:6px 0;background:var(--field);color:var(--soft)}
-.daysfit div.ok{background:var(--blue-bg);color:var(--blue-d);box-shadow:inset 0 0 0 1px rgba(198,167,94,.4)}
+.daysfit div{text-align:center;font-size:12px;font-weight:600;border-radius:10px;padding:7px 0;background:var(--field);color:var(--soft)}
+.daysfit div.ok{background:var(--grad);color:var(--on-gold)}
 .daysfit div.no{background:var(--amber-bg);color:var(--amber)}
 ul.dots{padding-left:18px}
 ul.dots li{margin:4px 0}
 ul.dots li::marker{color:var(--blue)}
 .success{text-align:center;padding:40px 20px 10px}
-.success .big{width:78px;height:78px;border-radius:50%;background:var(--blue-bg);border:1px solid rgba(220,194,133,.6);color:var(--blue-d);display:grid;place-items:center;margin:0 auto 16px;font-size:40px;max-width:none;box-shadow:0 0 50px -6px var(--glow)}
-.tariff{display:block;width:100%;text-align:left;background:var(--field);border:1px solid var(--line-2);border-radius:18px;padding:15px;margin-bottom:10px}
-.tariff.on{border-color:rgba(220,194,133,.7);background:linear-gradient(180deg,rgba(198,167,94,.16),rgba(198,167,94,.04));box-shadow:0 0 36px -16px var(--glow)}
-.tariff b{font-size:16px}
-.tariff .price{float:right;font-weight:600;color:var(--blue-d)}
+.success .big{width:78px;height:78px;border-radius:50%;background:var(--green-bg);border:1px solid rgba(142,230,201,.4);color:var(--green);display:grid;place-items:center;margin:0 auto 16px;font-size:40px;max-width:none}
+.tariff{display:block;width:100%;text-align:left;background:var(--field);border:1px solid var(--line-2);border-radius:var(--r);padding:16px;margin-bottom:10px}
+.tariff.on{border-color:var(--blue);background:var(--blue-bg)}
+.tariff b{font-size:16px;font-weight:600}
+.tariff .price{float:right;font-family:var(--display);font-weight:400;color:var(--blue-d)}
 .tariff p{color:var(--muted);font-size:13px;margin-top:4px}
-.demo{background:var(--amber-bg);color:var(--amber);font-size:12px;font-weight:600;text-align:center;padding:6px 10px;border-bottom:1px solid rgba(227,167,124,.25)}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--on-gold);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+.demo{background:var(--amber-bg);color:var(--amber);font-size:12px;font-weight:600;text-align:center;padding:6px 10px;border-bottom:1px solid rgba(245,200,142,.25)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--on-gold);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .loader{display:flex;justify-content:center;padding:30px}
 .loader i{width:28px;height:28px;border:3px solid var(--line-2);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.app-item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 16px 10px}
-.app-item h4{font-size:16px}
+.app-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 16px 10px}
+.app-item h4{font-family:var(--display);font-size:15px;font-weight:400;letter-spacing:-.02em;line-height:1.3}
 .app-item .co{color:var(--muted);font-size:13px;margin-bottom:8px}
 .link{color:var(--blue-d);font-weight:600}
 .err-text{color:var(--red);font-size:13px;margin-top:6px;display:none}
@@ -179,38 +182,41 @@ ul.dots li::marker{color:var(--blue)}
 .center-screen .logo{width:64px;height:64px;font-size:32px;margin-bottom:10px}
 .center-screen .btn{max-width:320px;margin-top:10px}
 .nav button{position:relative}
-.dot{position:absolute;top:6px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--glow)}
-.invite{margin-top:10px;padding:4px 12px;border-radius:14px;background:var(--blue-bg);border:1px solid rgba(198,167,94,.3)}
+.dot{position:absolute;top:6px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.invite{margin-top:10px;padding:4px 14px;border-radius:16px;background:var(--blue-bg);border:1px solid rgba(180,162,255,.28)}
 .invite .kv{padding:10px 0}
-.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2);text-align:center}
-.counts b{display:block;font-size:20px;color:var(--blue-d)}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);text-align:center}
+.counts b{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--blue-d)}
 .counts small{font-size:11px;color:var(--muted)}
 .steps-v{position:relative;margin:4px 0 14px;padding-left:6px}
 .sv{position:relative;display:flex;gap:14px;padding:0 0 16px}
 .sv:last-child{padding-bottom:0}
 .sv::before{content:"";position:absolute;left:7px;top:18px;bottom:-2px;width:1px;background:var(--line-2)}
 .sv:last-child::before{display:none}
-.sv i{flex:none;width:15px;height:15px;margin-top:3px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--bg);position:relative;z-index:1}
-.sv.done i{background:var(--blue);border-color:var(--blue)}
-.sv.now i{border-color:var(--blue);box-shadow:0 0 0 4px rgba(198,167,94,.18),0 0 14px var(--glow)}
-.sv.bad i{background:var(--red);border-color:var(--red)}
-.sv b{display:block;font-size:15px}
+.sv i{flex:none;width:15px;height:15px;margin-top:3px;border-radius:50%;border:1.5px solid var(--line-2);background:#000;position:relative;z-index:1}
+.sv.done i{background:var(--green);border-color:var(--green)}
+.sv.now i{border-color:var(--blue);background:var(--blue-bg);box-shadow:0 0 0 4px rgba(180,162,255,.18)}
+.sv.bad i{background:#FF8FA3;border-color:#FF8FA3}
+.sv b{display:block;font-size:15px;font-weight:600}
 .sv small{display:block;color:var(--muted);font-size:13px}
 .sv:not(.done):not(.now):not(.bad) b{color:var(--muted)}
 .tabs{display:flex;gap:4px;padding:4px;background:var(--field);border:1px solid var(--line);border-radius:999px;margin:4px 16px 12px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:1;white-space:nowrap;padding:8px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
-.tabs button.on{background:linear-gradient(180deg,#e3cb93,var(--blue));color:var(--on-gold)}
+.tabs button{flex:1;min-height:40px;white-space:nowrap;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:var(--grad);color:var(--on-gold)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.stat b{display:block;font-size:28px;font-weight:600;color:var(--blue-d);letter-spacing:-.02em}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{display:block;font-family:var(--display);font-size:26px;font-weight:400;color:var(--blue-d);letter-spacing:-.02em}
 .stat small{color:var(--muted);font-size:12px}
-.paycard{margin-bottom:6px;border-color:rgba(198,167,94,.35)}
+.paycard{margin-bottom:6px;border-color:rgba(180,162,255,.35)}
 .cand{cursor:pointer}
-.cand:active{border-color:rgba(220,194,133,.45)}
+.cand:active{border-color:rgba(180,162,255,.45)}
 .app-item .btn.sm{margin-top:10px}
 a.link{text-decoration:none}
-
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* цифры: в Unbounded ноль похож на «О», поэтому числа — в Onest */
+.pay b,.tariff .price,.counts b,.stat b{font-family:"Onest",sans-serif;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -246,12 +252,12 @@ a.link{text-decoration:none}
       <span class="ic chev">chevron_right</span>
     </button>
     <button class="role" data-act="employer">
-      <span class="ri ic f" style="background:rgba(232,220,200,.06);color:var(--ink);border-color:var(--line-2)">storefront</span>
+      <span class="ri ic f" style="background:rgba(255,255,255,.045);color:var(--ink);border-color:var(--line-2)">storefront</span>
       <span><b>Я работодатель</b><span class="t">Найду студентов на нужные смены</span></span>
       <span class="ic chev">chevron_right</span>
     </button>
     <button class="role" data-act="admin" id="roleAdmin" hidden>
-      <span class="ri ic f" style="background:rgba(232,220,200,.06);color:var(--blue-d);border-color:var(--line-2)">admin_panel_settings</span>
+      <span class="ri ic f" style="background:rgba(255,255,255,.045);color:var(--blue-d);border-color:var(--line-2)">admin_panel_settings</span>
       <span><b>Панель команды</b><span class="t">Проверка вакансий, оплаты, сводка</span></span>
       <span class="ic chev">chevron_right</span>
     </button>
@@ -374,6 +380,8 @@ a.link{text-decoration:none}
   <div class="head"><div class="hello"><b>Профиль</b></div></div>
   <div class="pad" style="padding-top:6px">
     <div class="card" id="profCard"></div>
+    <div class="label">Баллы и надёжность</div>
+    <div class="card" id="pointsCard"></div>
     <button class="btn ghost" data-act="editProfile" style="margin-top:12px"><span class="ic">edit</span>Изменить анкету</button>
     <button class="btn ghost" data-act="employer" style="margin-top:10px"><span class="ic">storefront</span>Я работодатель</button>
     <button class="btn ghost" data-act="support" style="margin-top:10px"><span class="ic">support_agent</span>Написать команде</button>
@@ -446,12 +454,14 @@ a.link{text-decoration:none}
       <div class="field"><label>Оплата, ₸ в час</label><input class="input" id="ePay" inputmode="numeric" maxlength="6" placeholder="2000"></div>
       <div class="field"><label>Выплата</label><select class="input" id="ePayout"><option>Каждую неделю</option><option>После каждой смены</option><option>Два раза в месяц</option><option>Раз в месяц</option></select></div>
     </div>
+    <div class="field"><label>Как оформляете студента?</label><select class="input" id="eFormat"><option value="">Выберите…</option><option value="трудовой договор">Трудовой договор (неполный день)</option><option value="ГПХ">Договор ГПХ (оказание услуг, смены)</option><option value="обсуждается при найме">Обсуждается при найме</option></select>
+      <p class="hint" style="text-align:left;margin-top:6px">Трудовой договор и ГПХ дают бейдж «Официально»: студенты могут искать только такие вакансии. После найма студент подтвердит, что вы сдержали обещание.</p></div>
     <label class="check" style="margin-top:0"><input type="checkbox" id="eNoExp" checked> <span>Опыт не нужен, обучим на месте</span></label>
     <div class="field" style="margin-top:12px"><label>Обязанности</label><textarea class="input" id="eDuties" maxlength="500" placeholder="Что конкретно делать на смене"></textarea></div>
     <div class="field"><label>Требования <em>(необязательно)</em></label><textarea class="input" id="eReq" maxlength="400" placeholder="Например, санкнижка или готовность её оформить"></textarea></div>
     <div class="label">Рядом с какими вузами <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">(до 30 минут пути)</span></div>
     <div class="chips" id="eUnis"></div>
-    <p class="err-text" id="e2err">Укажите должность, дни, время смены, оплату и обязанности</p>
+    <p class="err-text" id="e2err">Укажите должность, дни, время смены, оплату, оформление и обязанности</p>
   </div>
   <div class="bottom"><div class="in"><button class="btn" data-act="e2next">Далее <span class="ic">arrow_forward</span></button></div></div>
 </section>
@@ -493,6 +503,7 @@ a.link{text-decoration:none}
     <div class="hello"><b>Мои вакансии</b><button class="back" data-act="reloadEmp" aria-label="Обновить"><span class="ic">refresh</span></button></div>
     <p class="lead" style="margin:6px 0 0;font-size:14px">Статусы, отклики и кандидаты</p>
   </div>
+  <div class="pad" style="padding-top:4px;padding-bottom:0" id="empRep"></div>
   <div class="pad" style="padding-top:8px"><button class="btn" data-act="newVacancy"><span class="ic">add</span>Новая вакансия</button></div>
   <div id="empList"></div>
   <div class="pad"><button class="btn ghost" data-act="support"><span class="ic">support_agent</span>Написать команде</button>
@@ -543,6 +554,18 @@ a.link{text-decoration:none}
   <div class="pad" id="admVacBody"></div>
 </section>
 
+<section class="screen" id="rate">
+  <div class="top"><button class="back" data-back><span class="ic">arrow_back</span></button><h2 id="rateTitle">Оценка</h2></div>
+  <div class="pad" style="padding-bottom:120px">
+    <p class="lead" id="rateWho" style="margin-bottom:12px"></p>
+    <div id="rateOpts"></div>
+    <div class="field" style="margin-top:6px"><label id="rateCommentLabel">Комментарий</label><textarea class="input" id="rateComment" maxlength="500" placeholder="Коротко: что произошло"></textarea></div>
+    <div class="note" id="rateNote"></div>
+    <p class="err-text" id="rateErr"></p>
+  </div>
+  <div class="bottom"><div class="in"><button class="btn" data-act="sendRate" id="rateBtn">Отправить</button></div></div>
+</section>
+
 <div class="toast" id="toast"></div>
 </div>
 
@@ -570,6 +593,25 @@ const ST_STUDENT = {
 };
 const ST_EMP = {"новый":{t:"Новый",c:"a"},"просмотрен":{t:"Просмотрен",c:"b"},"собеседование":{t:"Собеседование",c:"g"},"вышел на работу":{t:"Нанят",c:"g"},"отказ":{t:"Отказ",c:"r"}};
 const ST_VAC = {"на проверке":{t:"На проверке",c:"a"},"опубликована":{t:"Опубликована",c:"g"},"закрыта":{t:"Закрыта",c:""},"отклонена":{t:"Отклонена",c:"r"}};
+/* баллы: зеркало настроек сервера (Code.gs) */
+const STUD_EV = [
+  {k:"пришёл на собеседование",p:2,need:["собеседование","вышел на работу"],once:1,ic:"how_to_reg"},
+  {k:"хорошо отработал смену",p:1,need:["вышел на работу"],ic:"thumb_up"},
+  {k:"опоздал или поздно отменил",p:-2,need:["собеседование","вышел на работу"],ic:"schedule"},
+  {k:"выполнил работу неправильно",p:-3,need:["вышел на работу"],comment:1,ic:"report"},
+  {k:"не пришёл без предупреждения",p:-5,need:["собеседование","вышел на работу"],ic:"person_off"}
+];
+const EMP_EV = [
+  {k:"выплатил вовремя и полностью",p:5,need:["вышел на работу"],ic:"paid"},
+  {k:"оформил официально",p:5,need:["вышел на работу"],once:1,ic:"verified"},
+  {k:"задержал выплату",p:-5,need:["вышел на работу"],ic:"hourglass_bottom"},
+  {k:"выплатил не полностью",p:-10,need:["вышел на работу"],check:1,comment:1,ic:"money_off"},
+  {k:"обещал официально, но не оформил",p:-10,need:["вышел на работу"],once:1,check:1,official:1,ic:"gpp_bad"},
+  {k:"плохо обращался",p:-10,need:["собеседование","вышел на работу"],check:1,comment:1,ic:"sentiment_dissatisfied"},
+  {k:"не выплатил",p:-20,need:["вышел на работу"],check:1,comment:1,ic:"block"}
+];
+const OFFICIAL = ["трудовой договор","ГПХ"];
+const FORMAT_T = {"трудовой договор":"Трудовой договор","ГПХ":"Договор ГПХ","обсуждается при найме":"Обсуждается при найме"};
 const ST_PAY = {"ждём оплату":{t:"Ждёт оплаты",c:"a"},"оплата заявлена":{t:"Оплата проверяется",c:"b"},"оплачено":{t:"Оплачено",c:"g"},"возврат":{t:"Возврат",c:"r"}};
 
 /* ---------- Telegram ---------- */
@@ -577,7 +619,7 @@ const tg = (window.Telegram && window.Telegram.WebApp) || null;
 const inTg = !!(tg && tg.initData);
 const tgUser = inTg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
 const SOURCE = String((inTg && tg.initDataUnsafe.start_param) || "direct").slice(0,64);
-if (inTg){ try{ tg.ready(); tg.expand(); tg.setHeaderColor("#0d1322"); tg.setBackgroundColor("#0d1322"); if(tg.setBottomBarColor) tg.setBottomBarColor("#0d1322"); }catch(e){} }
+if (inTg){ try{ tg.ready(); tg.expand(); tg.setHeaderColor("#000000"); tg.setBackgroundColor("#000000"); if(tg.setBottomBarColor) tg.setBottomBarColor("#000000"); }catch(e){} }
 
 /* ---------- состояние ---------- */
 const store = {
@@ -593,6 +635,7 @@ let vacancies = [], myApps = [], feedLoaded = false, current = null, filter = "f
 const emp = {days:["Пн","Вт","Ср","Чт","Пт"], unis:[], tariff:"Пилот"};
 let empVacs = [], curVac = null, applicants = [], candTab = "new", curCand = null;
 let adm = null, admTab = "pending", curAdm = null;
+let rateCtx = null, rateSel = null;
 const stack = []; let currentScreen = null;
 const ROOTS = ["boot","setup","notg","fail","role","feed","apps","profile","applied","empDone","empHome","admHome"];
 
@@ -637,6 +680,28 @@ function tgLink(c){ const m=String(c||"").trim().match(/^@?([A-Za-z0-9_]{4,32})$
 function telLink(c){ const d=String(c||"").replace(/[^\d+]/g,""); return d.replace(/\D/g,"").length>=10 ? "tel:"+d : ""; }
 function contactHtml(c){ const t=tgLink(c), p=telLink(c); return t?`<a class="link" href="${t}" data-ext>${esc(c)}</a>`:p?`<a class="link" href="${p}">${esc(c)}</a>`:esc(c); }
 function openLink(url){ if(inTg){ try{ if(url.indexOf("https://t.me/")===0) tg.openTelegramLink(url); else tg.openLink(url); return; }catch(e){} } window.open(url,"_blank"); }
+function ucf(s){ s=String(s||""); return s.charAt(0).toUpperCase()+s.slice(1); }
+function ptsTxt(p){ p=Number(p)||0; return (p>0?"+":"")+p; }
+function plural(n,a,b,c){ n=Math.abs(n)%100; const m=n%10; if(n>10&&n<20) return c; if(m>1&&m<5) return b; if(m===1) return a; return c; }
+function officialBadge(v){ return v&&v.official?'<span class="badge g"><span class="ic">verified</span>Официально</span>':""; }
+function empRepText(e){
+  if(!e) return "";
+  const parts=[];
+  if(e.score) parts.push("рейтинг "+ptsTxt(e.score));
+  if(e.payReports) parts.push("платят вовремя: "+e.paidOk+" из "+e.payReports);
+  if(e.official) parts.push("оформили официально: "+e.official);
+  if(e.bad) parts.push("жалоб на обращение: "+e.bad);
+  return parts.join(" · ");
+}
+function levelBadge(r){ if(!r) return ""; const c=r.level==="Проверенный"?"g":r.level==="Надёжный"?"b":""; return `<span class="badge ${c}"><span class="ic">shield_person</span>${esc(r.level)} · ${ptsTxt(r.score)}</span>`; }
+function repLines(r){
+  if(!r) return "";
+  const x=[["пришёл на собеседования",r.attended],["не пришёл",r.noShow],["нанят",r.hired],["хороших смен",r.goodShifts],["опозданий",r.late],["ошибок в работе",r.badWork]].filter(z=>z[1]);
+  return x.length?x.map(z=>z[0]+": "+z[1]).join(" · "):"Пока без истории на StudentJob";
+}
+function givenActive(list,k){ return (list||[]).filter(g=>g.event===k&&g.status!=="отклонено"); }
+function today(){ const d=new Date(Date.now()+5*3600000); return d.toISOString().slice(0,10); }
+async function refreshMe(){ try{ const r=await api("me"); me=Object.assign(me,r); }catch(e){} }
 function loader(id){ $(id).innerHTML='<div class="loader"><i></i></div>'; }
 function emptyBox(icon,title,text){ return `<div class="empty"><span class="ic">${icon}</span><b>${esc(title)}</b>${esc(text)}</div>`; }
 
@@ -653,6 +718,15 @@ function errMsg(e){
   if(m==="NO_TG") return "Открой StudentJob через Telegram";
   if(m==="FORBIDDEN") return "Нет доступа";
   if(m==="VACANCY_CLOSED") return "Вакансия уже закрыта";
+  if(m.indexOf("BLOCKED:")===0) return "Отклики на паузе до "+fmtDate(m.slice(8))+": три неявки без предупреждения";
+  if(m==="EMPLOYER_BLOCKED") return "Размещение приостановлено: подтверждены невыплаты студентам. Напишите команде";
+  if(m==="NO_POINTS") return "Не хватает баллов";
+  if(m==="ALREADY") return "Это уже отмечено";
+  if(m==="ALREADY_TODAY") return "Сегодня это уже отмечали";
+  if(m==="NEED_COMMENT") return "Напиши коротко, что произошло";
+  if(m==="TOO_EARLY") return "Пока рано: это можно отметить после собеседования или найма";
+  if(m==="TOO_LATE") return "Работодатель уже ответил на отклик";
+  if(m==="NOT_PROMISED") return "В этой вакансии официальное оформление не обещали";
   if(m==="NET"||/fetch|network/i.test(m)) return "Нет связи с сервером. Проверь интернет";
   return "Ошибка: "+m;
 }
@@ -754,7 +828,7 @@ function markDot(){ const hot=myApps.some(a=>a.status==="собеседован�
 function renderFeedHead(){
   $("helloName").innerHTML = profile.name ? "Привет, <em class='s'>"+esc(profile.name)+"</em>" : "Подборка";
   $("feedSum").textContent=[profile.uni, profile.district+" р-н", "свободно "+freeHours(profile.windows)+" ч/нед"].filter(Boolean).join(" · ");
-  const F=[["fit","Под мои окна"],["near","Рядом"],["noexp","Без опыта"],["all","Все вакансии"]];
+  const F=[["fit","Под мои окна"],["official","Официально"],["near","Рядом"],["noexp","Без опыта"],["all","Все вакансии"]];
   $("filterChips").innerHTML=F.map(([k,t])=>`<button class="chip${filter===k?" on":""}" data-filter="${k}">${t}</button>`).join("");
 }
 function renderFeed(){
@@ -762,8 +836,9 @@ function renderFeed(){
   if(filter==="fit") list=list.filter(v=>v._fit.ok>0);
   if(filter==="near") list=list.filter(v=>v._near);
   if(filter==="noexp") list=list.filter(v=>yes(v.noExp));
+  if(filter==="official") list=list.filter(v=>v.official);
   const minRate=profile.rate||0;
-  list.sort((a,b)=>(b._fit.ok/(b._fit.total||1))-(a._fit.ok/(a._fit.total||1))||(b._near-a._near)||((Number(b.pay)>=minRate)-(Number(a.pay)>=minRate))||(Number(b.pay)-Number(a.pay)));
+  list.sort((a,b)=>(b._fit.ok/(b._fit.total||1))-(a._fit.ok/(a._fit.total||1))||(((b.employer||{}).score||0)-((a.employer||{}).score||0))||(b._near-a._near)||((Number(b.pay)>=minRate)-(Number(a.pay)>=minRate))||(Number(b.pay)-Number(a.pay)));
   if(!list.length){
     const msg=vacancies.length?"Под этот фильтр сейчас ничего нет. Попробуй «Все вакансии» или добавь свободные окна в профиле.":"Мы проверяем первые вакансии вручную. Как только появится смена под твои окна — она появится здесь.";
     $("feedList").innerHTML=`<div class="empty"><span class="ic">search</span><b>Пока пусто</b>${msg}<div style="margin-top:14px"><button class="btn ghost sm" data-filter="all" style="margin:0 auto">Показать все</button></div></div>`; return;
@@ -778,10 +853,11 @@ function fitBadge(f){
 }
 function card(v){
   return `<div class="vac" data-vac="${esc(v.id)}">
-    <div class="badges">${fitBadge(v._fit)}<span class="badge b"><span class="ic">verified</span>Проверено</span>${yes(v.noExp)?'<span class="badge">Без опыта</span>':""}${v._near?'<span class="badge">Рядом</span>':""}${applied(v.id)?'<span class="badge g"><span class="ic">done</span>Ты откликнулся</span>':""}</div>
+    <div class="badges">${fitBadge(v._fit)}${officialBadge(v)}<span class="badge b"><span class="ic">fact_check</span>Проверено</span>${yes(v.noExp)?'<span class="badge">Без опыта</span>':""}${v._near?'<span class="badge">Рядом</span>':""}${applied(v.id)?'<span class="badge g"><span class="ic">done</span>Ты откликнулся</span>':""}</div>
     <h3>${esc(v.position)}</h3><div class="co">${esc(v.company)}${v.type?" · "+esc(v.type):""}</div>
     <div class="meta"><span class="ic">place</span><span>${esc(v.address||"")}${v.district?" · "+esc(v.district)+" р-н":""}</span></div>
     <div class="meta"><span class="ic">schedule</span><span>${esc(prettyDays(v.days))} · ${esc(hhmm(v.from))}–${esc(hhmm(v.to))}</span></div>
+    ${empRepText(v.employer)?`<div class="meta"><span class="ic">star</span><span>${esc(empRepText(v.employer))}</span></div>`:""}
     <div class="pay"><b>${money(v.pay)} / час</b><span>${esc(v.payout||"")}</span></div>
   </div>`;
 }
@@ -789,13 +865,15 @@ function openVacancy(id){
   const v=vacancies.find(x=>String(x.id)===String(id)); if(!v) return;
   current=v; const f=fit(v,profile.windows), vd=parseDays(v.days);
   $("vacBody").innerHTML=`
-    <div class="badges">${fitBadge(f)}<span class="badge b"><span class="ic">verified</span>Проверено StudentJob</span>${yes(v.noExp)?'<span class="badge">Без опыта</span>':""}</div>
+    <div class="badges">${fitBadge(f)}${officialBadge(v)}<span class="badge b"><span class="ic">fact_check</span>Проверено StudentJob</span>${yes(v.noExp)?'<span class="badge">Без опыта</span>':""}</div>
     <h1>${esc(v.position)}</h1><p class="lead" style="margin-bottom:12px">${esc(v.company)}${v.type?" · "+esc(v.type):""}</p>
     <div class="card">
       <div class="kv"><span class="ic">payments</span><div><b>${money(v.pay)} / час</b><small>Выплата: ${esc(v.payout||"уточняется")}</small></div></div>
       <div class="kv"><span class="ic">schedule</span><div><b>${esc(prettyDays(v.days))} · ${esc(hhmm(v.from))}–${esc(hhmm(v.to))}</b><small>Совпадение с твоими окнами:</small>
         <div class="daysfit">${DAYS.map(d=>`<div class="${vd.includes(d)?(f.byDay[d]?"ok":"no"):""}">${d}</div>`).join("")}</div></div></div>
       <div class="kv"><span class="ic">place</span><div><b>${esc(v.address||"")}</b><small>${esc(v.district?v.district+" р-н":"")}${v.nearUnis?" · рядом: "+esc(v.nearUnis):""}</small></div></div>
+      <div class="kv"><span class="ic">description</span><div><b>${esc(FORMAT_T[v.format]||"Обсуждается при найме")}</b><small>${v.official?"Официальное оформление: стаж, налоги и взносы платит работодатель":"Формат оформления уточни на собеседовании"}</small></div></div>
+      <div class="kv"><span class="ic">star</span><div><b>${empRepText(v.employer)?esc(empRepText(v.employer)):"Новый работодатель"}</b><small>Отзывы студентов, которые здесь работали</small></div></div>
     </div>
     ${v.duties?`<div class="label">Что делать</div><div class="card"><ul class="dots">${String(v.duties).split(/\n|;|•/).map(s=>s.trim()).filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}
     ${v.requirements?`<div class="label">Требования</div><div class="card">${esc(v.requirements)}</div>`:""}
@@ -825,7 +903,7 @@ async function sendApply(){
   btn.disabled=false; btn.textContent="Отправить отклик";
 }
 async function loadApps(){
-  loader("appsList");
+  loader("appsList"); refreshMe();
   try{ myApps=(await api("myApplications")).applications||[]; markDot(); }
   catch(e){ $("appsList").innerHTML=emptyBox("wifi_off","Не получилось загрузить",errMsg(e)); return; }
   if(!myApps.length){ $("appsList").innerHTML=emptyBox("send","Откликов пока нет","Открой подборку и откликнись на подходящую смену."); return; }
@@ -840,8 +918,16 @@ async function loadApps(){
         <div class="kv"><span class="ic">call</span><div><b>${esc(e.person||"Работодатель")}</b><small>${[e.phone?contactHtml(e.phone):"", e.telegram?contactHtml(e.telegram):""].filter(Boolean).join(" · ")}</small></div></div>
       </div>`;
     }
-    return `<div class="app-item"><div class="badges"><span class="badge ${s.c}">${esc(s.t)}</span><span class="badge">${esc(fmtDate(a.date))}</span></div>
-      <h4>${esc(a.position)}</h4><div class="co">${esc(a.company)}${a.pay?" · "+money(a.pay)+"/ч":""}</div><p class="hint" style="text-align:left;margin:0">${esc(s.h)}</p>${extra}</div>`;
+    const wallet=(me.points||{}).wallet||0, price=(me.points||{}).boostPrice||10;
+    let more="";
+    if(a.status==="новый"||a.status==="просмотрен"){
+      more = a.boosted ? "" : `<button class="btn ghost sm" data-boost="${esc(a.id)}"${wallet<price?" disabled":""}><span class="ic">vertical_align_top</span>Поднять в топ · ${price} баллов</button>${wallet<price?`<p class="hint" style="text-align:left;margin:4px 0 0">У тебя ${wallet} ${plural(wallet,"балл","балла","баллов")}. Баллы дают работодатели за явку, найм и хорошие смены.</p>`:""}`;
+    }
+    if(a.status==="собеседование"||a.status==="вышел на работу") more=`<button class="btn ghost sm" data-rateapp="${esc(a.id)}"><span class="ic">rate_review</span>Оценить работодателя</button>`;
+    const rec=(a.received||[]).filter(g=>g.status!=="отклонено");
+    if(rec.length) more+=`<p class="hint" style="text-align:left;margin:8px 0 0">Отметки работодателя: ${rec.map(g=>esc(ucf(g.event))+" ("+ptsTxt(g.points)+")").join(", ")}</p>`;
+    return `<div class="app-item"><div class="badges"><span class="badge ${s.c}">${esc(s.t)}</span>${a.boosted?'<span class="badge g"><span class="ic">vertical_align_top</span>В топе</span>':""}<span class="badge">${esc(fmtDate(a.date))}</span></div>
+      <h4>${esc(a.position)}</h4><div class="co">${esc(a.company)}${a.pay?" · "+money(a.pay)+"/ч":""}</div><p class="hint" style="text-align:left;margin:0">${esc(s.h)}</p>${extra}${more}</div>`;
   }).join("");
 }
 
@@ -854,6 +940,21 @@ function renderProfile(){
     <div class="kv"><span class="ic">event_available</span><div><b>Свободно ${freeHours(profile.windows)} ч в неделю</b><small>${esc(windowsText(profile.windows))}</small></div></div>
     <div class="kv"><span class="ic">payments</span><div><b>${profile.rate?"от "+money(profile.rate)+"/ч":"Ставка не важна"}</b><small>${esc((profile.spheres||[]).join(", ")||"Сферы не выбраны")}</small></div></div>`;
   $("myId").textContent = me.id ? "Твой Telegram ID: "+me.id : "";
+  renderPoints(); refreshMe().then(renderPoints);
+}
+function refLink(){ return CONFIG.BOT_LINK+"?startapp=ref_"+me.id; }
+function renderPoints(){
+  const P=me.points||{wallet:0,rep:{score:0,level:"Новичок"},boostPrice:10,history:[]}, r=P.rep||{};
+  const hist=(P.history||[]).slice(0,8).map(h=>`<div class="kv"><span class="ic">${h.points>=0?"add_circle":"remove_circle"}</span><div><b>${esc(ucf(h.event))} · ${ptsTxt(h.points)}</b><small>${esc(fmtDate(h.time))}${h.company?" · "+esc(h.company):""}${h.status!=="засчитано"?" · "+esc(h.status):""}</small></div></div>`).join("");
+  $("pointsCard").innerHTML=`
+    <div class="kv"><span class="ic">toll</span><div><b>${P.wallet||0} ${plural(P.wallet||0,"балл","балла","баллов")}</b><small>${P.boostPrice||10} баллов — поднять отклик в топ у работодателя</small></div></div>
+    <div class="kv"><span class="ic">shield_person</span><div><b>${esc(r.level||"Новичок")} · надёжность ${ptsTxt(r.score||0)}</b><small>${esc(repLines(r))}</small></div></div>
+    ${r.blockedUntil?`<div class="kv"><span class="ic" style="color:var(--red)">block</span><div><b>Отклики на паузе до ${esc(fmtDate(r.blockedUntil))}</b><small>Три неявки без предупреждения</small></div></div>`:""}
+    <div class="kv"><span class="ic">group_add</span><div><b>Пригласи друга</b><small>+1 балл, когда друг по твоей ссылке придёт на собеседование</small>
+      <div class="row2" style="margin-top:8px"><button class="btn ghost sm" data-act="shareRef" style="width:100%">Поделиться</button><button class="btn ghost sm" data-act="copyRef" style="width:100%">Скопировать</button></div></div></div>
+    <details style="margin-top:6px"><summary class="hint" style="text-align:left;cursor:pointer">Как начисляются баллы</summary>
+      <p class="hint" style="text-align:left">Работодатель отмечает: пришёл на собеседование +2, нанят +5, хорошая смена +1, опоздал −2, работа неправильно −3, не пришёл без предупреждения −5. Работодатель видит не баллы, а твою историю: сколько раз пришёл и сколько раз наняли. Три неявки — пауза в откликах на 2 недели.</p></details>
+    ${hist?`<div class="label" style="margin-top:12px">История</div>${hist}`:""}`;
 }
 function deleteMe(){
   const go=async()=>{
@@ -877,7 +978,7 @@ function buildEmployerForms(){
 function val(id){ return $(id).value.trim(); }
 function mark(id,bad){ $(id).classList.toggle("err",!!bad); return !bad; }
 function newVacancy(){
-  ["ePosition","eDuties","eReq","ePay"].forEach(id=>$(id).value=""); $("eRules").checked=false;
+  ["ePosition","eDuties","eReq","ePay","eFormat"].forEach(id=>$(id).value=""); $("eRules").checked=false;
   if(empVacs.length){ const l=empVacs[0]; [["eCompany",l.company],["eBin",l.bin],["eAddress",l.address],["eContact",l.contact],["ePhone",l.phone],["eTg",l.telegram]].forEach(([id,v])=>{ if(!$(id).value) $(id).value=v||""; }); if(l.district) $("eDistrict").value=l.district; }
   show("emp1");
 }
@@ -890,15 +991,15 @@ function e1next(){
 function e2next(){
   let ok=true; const f=hours(val("eFrom")), t=hours(val("eTo"));
   ok=mark("ePosition",!val("ePosition"))&&ok; ok=mark("eFrom",f==null)&&ok; ok=mark("eTo",t==null||t<=f)&&ok;
-  ok=mark("ePay",!(Number(val("ePay"))>=500))&&ok; ok=mark("eDuties",!val("eDuties"))&&ok; if(!emp.days.length) ok=false;
+  ok=mark("ePay",!(Number(val("ePay"))>=500))&&ok; ok=mark("eDuties",!val("eDuties"))&&ok; ok=mark("eFormat",!$("eFormat").value)&&ok; if(!emp.days.length) ok=false;
   err("e2err",!ok); if(ok) show("emp3");
 }
 function empVacancy(){
   return {company:val("eCompany"),type:$("eType").value,district:$("eDistrict").value,address:val("eAddress"),position:val("ePosition"),
     days:DAYS.filter(d=>emp.days.includes(d)).join(","),from:val("eFrom"),to:val("eTo"),pay:val("ePay"),payout:$("ePayout").value,
-    noExp:$("eNoExp").checked?"да":"нет",duties:val("eDuties"),requirements:val("eReq"),nearUnis:emp.unis.join(", ")};
+    noExp:$("eNoExp").checked?"да":"нет",duties:val("eDuties"),requirements:val("eReq"),nearUnis:emp.unis.join(", "),format:$("eFormat").value};
 }
-function renderPreview(){ const v=empVacancy(); v.id="preview"; $("ePreview").innerHTML=card(v); }
+function renderPreview(){ const v=empVacancy(); v.id="preview"; v.official=OFFICIAL.includes(v.format); v.employer=me.employer; $("ePreview").innerHTML=card(v); }
 async function sendVacancy(){
   const ok=$("eRules").checked; err("e3err",!ok); if(!ok) return;
   const btn=$("e3btn"); btn.disabled=true; btn.textContent="Отправляем…";
@@ -914,7 +1015,14 @@ async function sendVacancy(){
 }
 
 /* ---------- работодатель: кабинет ---------- */
+function renderEmpRep(){
+  const e=me.employer; if(!$("empRep")) return;
+  if(!e){ $("empRep").innerHTML=""; return; }
+  const t=empRepText(e);
+  $("empRep").innerHTML=`<div class="note" style="margin-top:0"><span class="ic">star</span><span><b>Ваш рейтинг у студентов: ${ptsTxt(e.score||0)}</b><br>${t?esc(t):"Отзывов пока нет. Студенты оценивают оплату, оформление и отношение после найма."}${e.pending?"<br>Жалоб на проверке у команды: "+e.pending:""}<br>Чем выше рейтинг, тем выше ваши вакансии в ленте.</span></div>`;
+}
 async function loadEmp(){
+  renderEmpRep(); refreshMe().then(renderEmpRep);
   loader("empList");
   try{ empVacs=(await api("myVacancies")).vacancies||[]; }catch(e){ $("empList").innerHTML=emptyBox("wifi_off","Не получилось загрузить",errMsg(e)); return; }
   if(!empVacs.length){ $("empList").innerHTML=emptyBox("work","Вакансий пока нет","Разместите первую — это займёт 3 минуты."); return; }
@@ -957,7 +1065,7 @@ function renderCands(){
   if(!list.length){ $("candList").innerHTML=emptyBox("person_search","Здесь пусто","Кандидаты появятся тут, когда вы смените им статус."); return; }
   const w=curVac;
   $("candList").innerHTML=list.map(a=>{ const fw=fit(w,parseWindows(a.windows));
-    return `<div class="app-item cand" data-cand="${esc(a.id)}"><div class="badges">${badge(ST_EMP,a.status)}${fitBadge(fw)}</div>
+    return `<div class="app-item cand" data-cand="${esc(a.id)}"><div class="badges">${a.boosted?'<span class="badge g"><span class="ic">vertical_align_top</span>В топе</span>':""}${badge(ST_EMP,a.status)}${fitBadge(fw)}${levelBadge(a.rep)}</div>
       <h4>${esc(a.name)}</h4><div class="co">${esc(a.uni)} · ${a.exp?"есть опыт":"без опыта"} · ${esc(fmtDate(a.date))}</div>
       ${a.status==="собеседование"?`<p class="hint" style="text-align:left;margin:0">📅 ${esc(fmtDate(a.interview.date))}, ${esc(a.interview.time)}</p>`:""}</div>`; }).join("");
 }
@@ -965,19 +1073,25 @@ function openCand(id){
   curCand=applicants.find(a=>String(a.id)===String(id)); if(!curCand) return;
   const a=curCand, fw=fit(curVac,parseWindows(a.windows)), vd=parseDays(curVac.days);
   if(a.status==="новый"){ a.status="просмотрен"; api("updateApplicant",{appId:a.id,status:"просмотрен"}).catch(()=>{}); }
-  $("candBody").innerHTML=`<div class="badges">${badge(ST_EMP,a.status)}${fitBadge(fw)}</div>
+  const canRate=a.status==="собеседование"||a.status==="вышел на работу";
+  const marks=(a.given||[]).filter(g=>g.status!=="отклонено");
+  const repBlock=`<div class="label">Надёжность</div><div class="card">
+      <div class="kv"><span class="ic">shield_person</span><div><b>${esc((a.rep||{}).level||"Новичок")} · ${ptsTxt((a.rep||{}).score||0)}</b><small>${esc(repLines(a.rep))}</small></div></div>
+      ${marks.length?`<div class="kv"><span class="ic">history</span><div><b>Ваши отметки</b><small>${marks.map(g=>esc(ucf(g.event))+" ("+ptsTxt(g.points)+")").join(", ")}</small></div></div>`:""}
+      ${canRate?`<button class="btn ghost sm" data-act="rateCand" style="margin-top:8px"><span class="ic">fact_check</span>Отметить: явка, смены, работа</button>`:`<p class="hint" style="text-align:left;margin:6px 0 0">Отмечать явку и работу можно после приглашения на собеседование.</p>`}</div>`;
+  $("candBody").innerHTML=`<div class="badges">${a.boosted?'<span class="badge g"><span class="ic">vertical_align_top</span>Поднял отклик в топ</span>':""}${badge(ST_EMP,a.status)}${fitBadge(fw)}</div>
     <h1>${esc(a.name)}</h1><p class="lead" style="margin-bottom:12px">${esc(a.uni)} · ${a.exp?"есть опыт работы":"без опыта"}</p>
     <div class="card">
       <div class="kv"><span class="ic">chat</span><div><b>${contactHtml(a.contact)}</b><small>Контакт кандидата${a.username&&a.username!==a.contact?" · Telegram "+contactHtml(a.username):""}</small></div></div>
       <div class="kv"><span class="ic">event_available</span><div><b>Свободные окна</b><small>${esc(a.windows)}</small>
-        <div class="daysfit">${DAYS.map(d=>`<div class="${vd.includes(d)?(fw.byDay[d]?"ok":"no"):""}">${d}</div>`).join("")}</div><small style="margin-top:6px">Золотым — дни вашей смены, когда кандидат свободен</small></div></div>
+        <div class="daysfit">${DAYS.map(d=>`<div class="${vd.includes(d)?(fw.byDay[d]?"ok":"no"):""}">${d}</div>`).join("")}</div><small style="margin-top:6px">Подсвечены дни вашей смены, когда кандидат свободен</small></div></div>
       <div class="kv"><span class="ic">schedule</span><div><b>${esc(fmtDate(a.date))}</b><small>Дата отклика</small></div></div>
       ${a.status==="собеседование"?`<div class="kv"><span class="ic">event</span><div><b>${esc(fmtDate(a.interview.date))}, ${esc(a.interview.time)}</b><small>${esc(a.interview.place)}</small></div></div>`:""}
-    </div>`;
+    </div>${repBlock}<div style="height:110px"></div>`;
   let act="";
   if(a.status==="новый"||a.status==="просмотрен") act=`<button class="btn" data-act="toInvite">Пригласить на собеседование</button><button class="btn ghost" data-act="candReject" style="margin-top:8px">Отказать</button>`;
   else if(a.status==="собеседование") act=`<button class="btn" data-act="candHire"><span class="ic">how_to_reg</span>Нанять</button><div class="row2" style="margin-top:8px"><button class="btn ghost" data-act="toInvite">Перенести</button><button class="btn ghost" data-act="candReject">Отказать</button></div>`;
-  else if(a.status==="вышел на работу") act=`<div class="note green" style="margin:0"><span class="ic">how_to_reg</span><span>Кандидат нанят. Договоритесь о первой смене по контакту выше.</span></div>`;
+  else if(a.status==="вышел на работу") act=`<div class="note green" style="margin:0"><span class="ic">how_to_reg</span><span>Кандидат нанят. Оформление: ${esc(FORMAT_T[curVac.format]||"обсуждается при найме")}. Договоритесь о первой смене по контакту выше.</span></div>`;
   else act=`<button class="btn ghost" data-act="toInvite">Всё же пригласить</button>`;
   $("candActions").innerHTML=act;
   show("empCand");
@@ -1006,6 +1120,67 @@ async function sendInvite(){
 }
 function confirmAsk(q,cb){ if(inTg&&tg.showConfirm){ try{ tg.showConfirm(q,ok=>{ if(ok) cb(); }); return; }catch(e){} } if(window.confirm(q)) cb(); }
 
+/* ---------- оценки и баллы ---------- */
+function openRate(mode, app){
+  rateCtx={mode, app}; rateSel=null;
+  const isStud=mode==="stud";
+  $("rateTitle").textContent=isStud?"Отметить кандидата":"Оценить работодателя";
+  $("rateWho").textContent=isStud?(app.name+" · "+curVac.position):(app.company+" · "+app.position);
+  $("rateComment").value=""; $("rateErr").style.display="none";
+  renderRate(); show("rate");
+}
+function rateList(){
+  const {mode,app}=rateCtx, list=mode==="stud"?STUD_EV:EMP_EV;
+  return list.filter(e=>e.need.includes(app.status)&&(!e.official||OFFICIAL.includes(app.format)));
+}
+function rateDone(e){
+  const g=givenActive(rateCtx.mode==="stud"?rateCtx.app.given:rateCtx.app.given, e.k);
+  if(e.once&&g.length) return "уже отмечено";
+  if(g.some(x=>String(x.time).slice(0,10)===today())) return "сегодня уже отмечено";
+  return "";
+}
+function renderRate(){
+  const isStud=rateCtx.mode==="stud";
+  $("rateOpts").innerHTML=rateList().map(e=>{ const done=rateDone(e);
+    return `<button class="opt${rateSel===e.k?" on":""}" data-rateopt="${esc(e.k)}"${done?" disabled style='opacity:.45'":""}><span class="ic" style="color:${e.p>0?"var(--blue-d)":"var(--red)"}">${e.ic}</span><div><b>${esc(ucf(e.k))}</b><small style="display:block;color:var(--muted);font-size:12px">${ptsTxt(e.p)} ${plural(e.p,"балл","балла","баллов")}${e.check?" · сначала проверит команда":""}${done?" · "+done:""}</small></div><span class="chk"></span></button>`; }).join("")
+    || emptyBox("hourglass_empty","Пока нечего отмечать","Отметки появятся после собеседования или найма.");
+  const ev=rateList().find(e=>e.k===rateSel);
+  $("rateCommentLabel").innerHTML=ev&&ev.comment?"Комментарий <em>(обязательно)</em>":"Комментарий <em>(необязательно)</em>";
+  $("rateNote").innerHTML=isStud
+    ? '<span class="ic">info</span><span>Отметка сразу меняет надёжность студента, и он получит уведомление. Если студент не согласен, он напишет команде, и мы разберёмся.</span>'
+    : '<span class="ic">shield</span><span>Серьёзные жалобы (невыплата, неполная оплата, плохое обращение, обман с оформлением) сначала проверяет команда StudentJob: мы свяжемся с обеими сторонами. Подтверждённая невыплата снимает вакансии работодателя.</span>';
+  $("rateBtn").disabled=!ev;
+}
+async function sendRate(){
+  const ev=rateList().find(e=>e.k===rateSel); if(!ev) return;
+  const comment=$("rateComment").value.trim();
+  if(ev.comment&&comment.length<5){ $("rateErr").textContent="Напиши коротко, что произошло"; $("rateErr").style.display="block"; $("rateComment").classList.add("err"); return; }
+  const btn=$("rateBtn"); btn.disabled=true;
+  try{
+    const r=await api("rate",{appId:rateCtx.app.id,event:ev.k,comment});
+    (rateCtx.app.given=rateCtx.app.given||[]).push({event:ev.k,status:r.status,time:new Date(Date.now()+5*3600000).toISOString().slice(0,16).replace("T"," "),points:ev.p});
+    haptic(true); toast(r.status==="на проверке"?"Жалоба отправлена команде на проверку":"Отмечено: "+ptsTxt(ev.p));
+    back();
+    if(rateCtx.mode==="stud"){
+      try{ applicants=(await api("applicants",{vacancyId:curVac.id})).applicants||applicants; }catch(e2){}
+      openCand(rateCtx.app.id); renderCands();
+    } else loadApps();
+  }catch(e){ toast(errMsg(e)); }
+  btn.disabled=false;
+}
+async function boostApp(id){
+  const price=(me.points||{}).boostPrice||10;
+  confirmAsk("Поднять отклик в топ за "+price+" баллов? Работодатель увидит тебя первым.", async()=>{
+    try{ const r=await api("boost",{appId:id}); if(me.points) me.points.wallet=r.wallet; haptic(true); toast("Отклик поднят в топ"); loadApps(); }
+    catch(e){ toast(errMsg(e)); }
+  });
+}
+function shareRef(){
+  const url="https://t.me/share/url?url="+encodeURIComponent(refLink())+"&text="+encodeURIComponent("Ищу подработку под расписание пар через StudentJob — заходи:");
+  openLink(url);
+}
+async function copyRef(){ try{ await navigator.clipboard.writeText(refLink()); toast("Ссылка скопирована"); }catch(e){ toast(refLink()); } }
+
 /* ---------- панель команды ---------- */
 async function loadAdm(){
   loader("admBody"); renderAdmTabs();
@@ -1030,7 +1205,7 @@ function renderAdm(){
       <button class="btn sm" data-paid="${esc(v.id)}"><span class="ic">done</span>Оплата получена</button></div>`).join(""):emptyBox("payments","Ожидающих оплат нет","");
   if(admTab==="stats"){ const s=adm.stats;
     const tile=(n,t)=>`<div class="stat"><b>${n}</b><small>${t}</small></div>`;
-    $("admBody").innerHTML=`<div class="stats">${tile(s.opens,"открытий аппки")}${tile(s.students,"анкет студентов")}${tile(s.vacancies,"заявок от бизнеса")}${tile(s.published,"опубликовано")}${tile(s.apps,"откликов")}${tile(s.interview,"собеседований")}${tile(s.hired,"нанято")}${tile(s.paid,"оплат")}</div>
+    $("admBody").innerHTML=`<div class="stats">${tile(s.opens,"открытий аппки")}${tile(s.students,"анкет студентов")}${tile(s.vacancies,"заявок от бизнеса")}${tile(s.published,"опубликовано")}${tile(s.apps,"откликов")}${tile(s.interview,"собеседований")}${tile(s.hired,"нанято")}${tile(s.paid,"оплат")}${tile(s.pendingRatings||0,"жалоб на проверке")}</div>
       <div class="pad"><div class="card"><div class="kv"><span class="ic">savings</span><div><b>${money(s.revenue)}</b><small>Выручка (оплаченные размещения)</small></div></div></div>
       <p class="hint">Подробная воронка с порогами — на листе «Метрики» в Google Таблице</p></div>`; }
 }
@@ -1064,7 +1239,7 @@ async function admSet(data, okText){
 document.addEventListener("click", async e=>{
   const a=e.target.closest("a[data-ext],a[href^='tel:']");
   if(a && a.hasAttribute("data-ext")){ e.preventDefault(); openLink(a.href); return; }
-  const t=e.target.closest("button,[data-vac],[data-empvac],[data-cand],[data-admvac]"); if(!t) return;
+  const t=e.target.closest("button,[data-vac],[data-empvac],[data-cand],[data-admvac]"); if(!t||t.disabled) return;
   const d=t.dataset;
   if(d.back!==undefined){ back(); return; }
   if(d.uni){ draft.uni=d.uni; buildStudentForms(); haptic(); return; }
@@ -1077,6 +1252,9 @@ document.addEventListener("click", async e=>{
   if(d.vac){ if(d.vac!=="preview") openVacancy(d.vac); return; }
   if(d.empvac){ candTab="new"; openEmpVac(d.empvac); return; }
   if(d.cand){ openCand(d.cand); return; }
+  if(d.rateopt){ rateSel=d.rateopt; renderRate(); haptic(); return; }
+  if(d.boost){ boostApp(d.boost); return; }
+  if(d.rateapp){ const ap=myApps.find(x=>String(x.id)===String(d.rateapp)); if(ap) openRate("emp",ap); return; }
   if(d.ctab){ candTab=d.ctab; renderCands(); return; }
   if(d.atab){ admTab=d.atab; renderAdmTabs(); renderAdm(); return; }
   if(d.admvac){ openAdmVac(d.admvac); return; }
@@ -1118,6 +1296,10 @@ document.addEventListener("click", async e=>{
     case "candHire": confirmAsk("Отметить "+curCand.name+" как нанятого?", async()=>{ if(await setCand("вышел на работу")){ toast("Кандидат нанят 🎉"); candTab="hired"; back(); renderCands(); } }); break;
     case "candReject": confirmAsk("Отказать кандидату "+curCand.name+"? Он получит вежливое уведомление.", async()=>{ if(await setCand("отказ")){ toast("Отказ отправлен"); candTab="no"; back(); renderCands(); } }); break;
     case "reloadAdm": loadAdm(); break;
+    case "rateCand": curCand.format=curVac.format; openRate("stud",curCand); break;
+    case "sendRate": sendRate(); break;
+    case "shareRef": shareRef(); break;
+    case "copyRef": copyRef(); break;
   }
 });
 document.addEventListener("input", e=>{ if(e.target.classList.contains("input")) e.target.classList.remove("err"); });
